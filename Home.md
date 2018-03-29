@@ -11,4 +11,4 @@ All programms on the EV3
 3D Graphic of the robot
 <br><br><br><br>
 **The structure of the project:**
-![Programm structure](https://user-images.githubusercontent.com/37025527/38099112-101e2326-337a-11e8-9ec3-de57e2a257be.jpg)
+![Programm structure](https://user-images.githubusercontent.com/37025527/38100016-64362cae-337c-11e8-836b-84f6aa790346.png)
