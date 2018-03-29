@@ -9,3 +9,4 @@ All programms on the EV3
 
 ## [Remote](https://github.com/jld3103/EV3-9Axis/wiki/Remote)
 3D Graphic of the robot
+![Programm structure](https://raw.githubusercontent/jld3103/EV3-9Axis/master/images/structure.jpg)
