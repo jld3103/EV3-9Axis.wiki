@@ -1,6 +1,6 @@
 # EV3-9Axis project
 
-The [goal](https://github.com/jld3103/EV3-9Axis/wiki/goal) of our project.
+The [goal](https://github.com/jld3103/EV3-9Axis/wiki/Goal) of our project.
 <br><br><br>
 The project is split in three parts:
 ## [Communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication)
