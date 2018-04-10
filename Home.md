@@ -2,7 +2,7 @@
 
 The [goal](https://github.com/jld3103/EV3-9Axis/wiki/Goal) of our project.
 <br><br><br>
-The project is split in three parts:
+**The project is split in three parts:**
 ## [Communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication)
 Communication between the EV3 and a computer via bluetooth
 
