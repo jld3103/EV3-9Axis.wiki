@@ -1,3 +1,3 @@
 # EV3-9Axis
-Jan-Luca D., Finn G.
+Jan-Luca D., Finn G.<br>
 ...
