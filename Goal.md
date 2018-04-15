@@ -15,7 +15,7 @@ The project could be used to
 # Types
 ## Presentation
 The program is able to display the EV3 data in 3 ways:
-1. Display the room as a map which the EV3 can discover with some [methods](#Controlling)
+1. Display the room as a map which the EV3 can discover with some [methods](#controlling)
 2. Display the EV3 in a simple 3D model with the current orientation and display actions (e.g. touch sensor press)
 3. Display the data in a command line
 ***
