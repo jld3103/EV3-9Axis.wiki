@@ -21,7 +21,7 @@ The program is able to display the EV3 data in 3 ways:
 ***
 ## Controlling
 1. The EV3 can be controlled over the arrow keys on your keyboard
-2. The EV3 can be controlled using a search algorithm like [A*](https://en.wikipedia.org/wiki/A*_search_algorithm)
+2. The EV3 can be controlled using a search algorithm like [A*](https://en.wikipedia.org/wiki/A*_search_algorithm){:target="_blank"}
 ***
 # Difficulties
 * Some (maybe) Ubuntu related "Segmentation fault" errors in PyQt4
