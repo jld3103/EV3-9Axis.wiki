@@ -1,3 +1,32 @@
-# EV3-9Axis
-Jan-Luca D., Finn G.<br>
-...
+# Authors
+Finn G. and Jan-Luca D.
+***
+# The goal
+is to create a program which can communicate with an EV3 an use a MPU9250.
+* The data should be represented graphically in multiple types (e.g. 2D, 3D, "command line").
+* The data could be used to orientate in a room or find a way between multiple obstacles.
+* Control the EV3 only with the keyboard (e.g. arrow keys)
+***
+# Usage
+The project could be used to
+* simulate navigation in cars
+* give the EV3 a better orientation in the room than just a ultrasonic or so
+* give people who have no knowledge of programming (not even the EV3 Home Edition) access to a EV3
+# Types
+## Presentation
+The program is able to display the EV3 data in 3 ways:
+1. Display the room as a map which the EV3 can discover with some [methods](#Controlling)
+2. Display the EV3 in a simple 3D model with the current orientation and display actions (e.g. touch sensor press)
+3. Display the data in a command line
+***
+## Controlling
+1. The EV3 can be controlled over the arrow keys on your keyboard
+2. The EV3 can be controlled using a search algorithm like [A*](https://en.wikipedia.org/wiki/A*_search_algorithm)
+***
+# Difficulties
+* Some (maybe) Ubuntu related "Segmentation fault" errors in PyQt4
+* Finding the right structure matching to the given guidelines
+* Lags in the 3D display method trough very detailed wheels of the EV3
+***
+# License
+The program is released under the MIT license
