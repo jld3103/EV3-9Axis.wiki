@@ -27,6 +27,7 @@ The program is able to display the EV3 data in 3 ways:
 * Some (maybe) Ubuntu related "Segmentation fault" errors in PyQt4
 * Finding the right structure matching to the given guidelines
 * Lags in the 3D display method trough very detailed wheels of the EV3
+* The I²C communication between the EV3 and the MPU9250-9Axis sensor. 
 ***
 # License
 The program is released under the MIT license
