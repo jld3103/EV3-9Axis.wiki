@@ -2,7 +2,7 @@
 Finn G. and Jan-Luca D.
 ***
 # The goal
-is to create a program which can communicate with an EV3 an use a MPU9250.
+is to create a program which can communicate with an EV3 and use a MPU9250.
 * The data should be represented graphically in multiple types (e.g. 2D, 3D, "command line").
 * The data could be used to orientate in a room or find a way between multiple obstacles.
 * Control the EV3 only with the keyboard (e.g. arrow keys)
