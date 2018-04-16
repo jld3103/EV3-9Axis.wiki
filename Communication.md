@@ -20,14 +20,14 @@ All channels with the correct value format for questions (always from the Comput
 * "mag: x:y:z"
 
 And all channels for the anwers (always from EV3):
-* "TouchSensor: value"
-* "InfraredSensor: value"
-* "ColorSensor: valueR:valueG:valueB" / "colorSensor: colorName"
-* "Screen: receivedValue"
-* "MotorR: time:speed"
-* "MotorL: time:speed"
-* "Accel: valueX:valueY:valueZ"
-* "Gyrol: valueX:valueY:valueZ"
-* "Mag: valueX:valueY:valueZ"
+* "touchSensor: value"
+* "infraredSensor: value"
+* "colorSensor: valueR:valueG:valueB" / "colorSensor: colorName"
+* "screen: receivedValue"
+* "motorR: time:speed"
+* "motorL: time:speed"
+* "accel: valueX:valueY:valueZ"
+* "gyrol: valueX:valueY:valueZ"
+* "mag: valueX:valueY:valueZ"
 
 _TODO:_
