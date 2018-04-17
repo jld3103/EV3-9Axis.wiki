@@ -12,8 +12,8 @@ The robot widget displays the EV3 in a 3D graphic. We use PyOpenGL and PyQt to d
 ### Room widget
 The room widget displays the whole room with all detected barriers.
 <br>
-### Message line edit widget
-The message line edit widget is a small command line for the bluetooth communication to the EV3. The input has to be in the correct format. This format is described in [communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication).
+### Command line
+The command line widget is a small command line for the bluetooth communication to the EV3. The input has to be in the correct format. This format is described in [communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication).
 
 _TODO:_
 * Show all barriers in one room
