@@ -1,18 +1,19 @@
 3D Graphic of the robot
 
-## PyQt4 for the design
-For the design of the 3D robot we use [PyQt4](https://wiki.python.org/moin/PyQt). PyQt is one of the two most popular Python bindings for the Qt cross-platform GUI/XML/SQL C++ framework. 
-<br>
-<br>
-There are three widgets in the window. The room widget, the robot widget and the message line edit widget.
-<br>
-### Robot widget
-The robot widget displays the EV3 in a 3D graphic. We use PyOpenGL and PyQt to display the 3D graphic. The robot ist split in seperate objects which are described in [obj](https://de.wikipedia.org/wiki/Wavefront_OBJ) files. For the lightning we calculate the normals of the faces.
-<br>
-### Room widget
-The room widget displays the whole room with all detected barriers.
-<br>
-### Command line
+# PyQt4 for the design
+For the design of the 3D robot we use [PyQt4](https://wiki.python.org/moin/PyQt). PyQt is one of the two most popular Python bindings for the Qt cross-platform GUI/XML/SQL C++ framework.      
+There are three widgets in the window. The room widget, the robot widget and the message line edit widget.  
+## Robot widget
+The robot widget displays the EV3 in a 3D graphic. We use PyOpenGL and PyQt to display the 3D graphic. The robot is split in separate objects which are described in [obj](https://de.wikipedia.org/wiki/Wavefront_OBJ) files. For the lightning we calculate the normals of the faces.  
+## Room widget
+### Modes
+#### Discover
+In this mode the EV3 should discover the room. Any size of the room is possible, but larger is obviously slower.
+The EV3 moves in a grid where both sides of every square side has the size of the longest side of the EV3.
+The MPU9250 is used to check if the EV3 really has turned 90 degrees and to check if the EV3 moves. (e.g. The acceleration should change if he drives against a wall.)
+If the EV3 detects that he has drive against a wall which he detects trough the acceleration of the MPU9250 he knows that there is a wall and informs the GUI. So the blank image on the GUI turns by and by to a image of the room.
+#### Drive
+## Command line
 The command line widget is a small command line for the bluetooth communication to the EV3. The input has to be in the correct format. This format is described in [communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication).
 
 _TODO:_
