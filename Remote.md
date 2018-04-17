@@ -1,8 +1,9 @@
-3D Graphic of the robot
 
 # PyQt4 for the design
 For the design of the 3D robot we use [PyQt4](https://wiki.python.org/moin/PyQt). PyQt is one of the two most popular Python bindings for the Qt cross-platform GUI/XML/SQL C++ framework.      
-There are three widgets in the window. The room widget, the robot widget and the message line edit widget.  
+
+![GUI](https://user-images.githubusercontent.com/37025527/38853037-4e2696a2-421c-11e8-9b16-eda47f429860.jpg)   
+There are three widgets in the window. The room widget (left), the robot widget (top right) and the command line widget (bottom left).   
 ## Robot widget
 The robot widget displays the EV3 in a 3D graphic. We use PyOpenGL and PyQt to display the 3D graphic. The robot is split in separate objects which are described in [obj](https://de.wikipedia.org/wiki/Wavefront_OBJ) files. For the lightning we calculate the normals of the faces.  
 ## Room widget
