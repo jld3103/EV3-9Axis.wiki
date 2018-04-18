@@ -7,7 +7,7 @@ _Successes:_
 _Message:_
 <br>
 A message is desribed by the class Message and has a channel, a name and a level. <br>
-The structure of a message is "Channel: name (level)". <br>
+The structure of a message is "Channel: name". <br>
 All channels with the correct value format for questions (always from the Computer):
 * "touchSensor: "
 * "infraredSensor: "
