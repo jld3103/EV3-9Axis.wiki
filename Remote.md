@@ -5,7 +5,7 @@ For the design of the 3D robot we use [PyQt4](https://wiki.python.org/moin/PyQt)
 ![GUI](https://user-images.githubusercontent.com/37025527/38853037-4e2696a2-421c-11e8-9b16-eda47f429860.jpg)   
 There are three widgets in the window. The room widget (left), the robot widget (top right) and the command line widget (bottom left).   
 ## Robot widget
-The robot widget displays the EV3 in a 3D graphic. We use PyOpenGL and PyQt to display the 3D graphic. The robot is split in separate objects which are described in [obj](https://de.wikipedia.org/wiki/Wavefront_OBJ) files. For the lightning we calculate the normals of the faces.  
+The robot widget displays the EV3 in a 3D graphic. In this graphic all values ​​of the sensors are displayed. For example, the color sensor will be in the color of the underground. The orientation of the 9-axis sensor is also displayed. We use PyOpenGL and PyQt to display the 3D graphic. The robot is split in separate objects which are described in [obj](https://de.wikipedia.org/wiki/Wavefront_OBJ) files. For the lightning we calculate the normals of the faces.  
 ## Room widget
 ### Modes
 #### Discover
