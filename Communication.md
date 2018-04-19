@@ -3,13 +3,12 @@ This is the communication between the EV3 and a computer via bluetooth
 <br>
 The EV3 is the server of the bluetooth communication and the remote is the client.
 The bluetooth communication is in another thread which has the options to connect, disconnect, send messages and listen for messages. On the remote, the mac address of the connected device is saved in text file for reconnecting the next time to the same device. If this process fails, the remote search for all available bluetooth devices.     
-A communication has always the same structure. It's starts from the remote with one of the channels. Then the EV3 answeres with the same channel and the correct value.
+A communication has always the same structure. It's starts from the remote with one of the [channels](#message). Then the EV3 answeres with the same channel and the correct value.
 
-_Message:_
-<br>
-A message is desribed by the class Message and has a channel, a name and a level. <br>
-The structure of a message is "Channel: name". <br>
-All channels with the correct value format for questions (always from the Computer):
+## Message
+A message is desribed by the class Message and has a channel, a name and a level.      
+The structure of a message is "Channel: name".      
+All channels with the correct value format for questions (always from the Computer):      
 * "touchSensor: "
 * "infraredSensor: "
 * "colorSensor: rgb" / "colorSensor: color"
