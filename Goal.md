@@ -5,7 +5,7 @@ Finn G. and Jan-Luca D.
 is to guide the robot through the room using a remote. 
 To realize this we use a few expedients:
 * The MPU9250 9-axis sensor to turn exactly 90°
-* Bluetooth to communicate between remote and EV3
+* Bluetooth to [communicate](https://github.com/jld3103/EV3-9Axis/wiki/Communication) between remote and EV3
 * PyQt4 to display the room
 ***
 # Usage
