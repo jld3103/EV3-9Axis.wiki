@@ -2,10 +2,11 @@
 Finn G. and Jan-Luca D.
 ***
 # The goal
-is to create a program which can [communicate](https://github.com/jld3103/EV3-9Axis/wiki/Communication) with an EV3 and use a MPU9250.
-* The data should be represented graphically in multiple types (e.g. 2D, 3D, "command line").
-* The data could be used to orientate in a room or find a way between multiple obstacles.
-* Control the EV3 only with the keyboard (e.g. arrow keys)
+is to guide the robot through the room using a remote. 
+To realize this we use a few expedients:
+* The MPU9250 9-axis sensor to turn exactly 90°
+* Bluetooth to communicate between remote and EV3
+* PyQt4 to display the room
 ***
 # Usage
 The project could be used to
