@@ -1,12 +1,14 @@
 # Authors
 Finn G. and Jan-Luca D.
 ***
-# The goal
-is to guide the robot through the room using a remote. 
+# The first goal
+is to guide the robot through the room using a remote. The room should be divided up in 20x20 cm squares. In the beginning there is only one square. The robot explores the room and adds new squares from time to time. A square has two states: floor or wall. For driving to a specific square in the room we use the search algorithm [A*](https://en.wikipedia.org/wiki/A*_search_algorithm). Additionally you are able to control the robot with a [command line](https://github.com/jld3103/EV3-9Axis/wiki/Remote#message-line-edit-widget).      
 To realize this we use a few expedients:
 * The MPU9250 9-axis sensor to turn exactly 90°
 * Bluetooth to [communicate](https://github.com/jld3103/EV3-9Axis/wiki/Communication) between remote and EV3
-* PyQt4 to display the room
+* PyQt4 to display the room and the command line
+# The second goal
+is to show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-9Axis/wiki/Remote#robot-widget). For example should be the color sensor in the color of measured value and the orientation of the model sould be the orientation of the 9-axis sensor.
 ***
 # Usage
 The project could be used to
