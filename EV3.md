@@ -1,9 +1,26 @@
 The EV3 answers questions and execute commands from the remote.    
 
-## MPU9250 9-Axis sensor
+# MPU9250 9-Axis sensor
 The MPU9250 is a 9-axis sensor with a gyroscope, an accelerometer and a magnometer. For reading the data of the sensor we use the [FaBo9AXIS-MPU9250-Python](https://github.com/FaBoPlatform/FaBo9AXIS-MPU9250-Python) library. The communication between the 9-axis sensor and the EV3 is via I²C. For more details about the senor you can read the [datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf).
+
+## Accelerometer
+The acceleromter returns the data in [metre per second squared](https://en.wikipedia.org/wiki/Metre_per_second_squared).
+From the acceleration you can calculate the traveled distance using this formula:
+s: Distance in m
+t: Time in seconds
+a: Acceleration in m/(s^2)
+s = 0,5 * a(t) * (t^2)
+
+Examples:
+* t =  1  
+  a = 0.5  
+  => s = 0,5 * 0.5 * (1^2)  
+  => s = 0.25
+* t = 10  
+  a = 2  
+  => s = 0,5 * 2 * (10^2)  
+  => s = 100
 
 _TODO:_
 * Test the [FaBo9AXIS-MPU9250-Python](https://github.com/FaBoPlatform/FaBo9AXIS-MPU9250-Python) library
 * Add functions for calculating the speed and the exact orientation in degrees
-* Analyze the room with a ultra sonic and a compass and show it in the graphics
