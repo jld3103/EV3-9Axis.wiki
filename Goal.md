@@ -30,6 +30,9 @@ The program is able to display the EV3 data in 3 ways:
 ## A*
 A small demo can be found [here](https://jld3103.de/projects/AStar/index.html). The black dots are obstacles which are placed randomly. The blue line is the path the program chose. The demo is written with [p5.js](https://p5js.org/).
 ***
+# Task sharing
+The current task sharing is that Jan-Luca create the algorithm and Finn create the GUI. But the task sharing is very flexible and we fix bugs or make some changes in both fields. You can see the author in each file.
+***
 # Difficulties
 * Some (maybe) Ubuntu related "Segmentation fault" errors in PyQt4
 * Finding the right structure matching to the given guidelines
