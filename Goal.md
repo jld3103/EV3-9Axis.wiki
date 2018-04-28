@@ -7,8 +7,10 @@ To realize this we use a few expedients:
 * The MPU9250 9-axis sensor to turn exactly 90°
 * Bluetooth to [communicate](https://github.com/jld3103/EV3-9Axis/wiki/Communication) between remote and EV3
 * PyQt4 to display the room and the command line
+## Intermediate step
+First we would test the physical possibilities of the robot in a small test area. The EV3 starter kit has an underground which is surrounded with a red line. The robot should recognize the red line as a wall.
 # The second goal
-is to show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-9Axis/wiki/Remote#robot-widget). For example should be the color sensor in the color of measured value and the orientation of the model sould be the orientation of the 9-axis sensor.
+is only an optional addition for fun wich should show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-9Axis/wiki/Remote#robot-widget). For example should be the color sensor in the color of measured value and the orientation of the model sould be the orientation of the 9-axis sensor.
 ***
 # Usage
 The project could be used to
