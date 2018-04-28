@@ -5,7 +5,7 @@ For the GUI we use [PyQt4](https://wiki.python.org/moin/PyQt). PyQt is one of th
 ![GUI](https://user-images.githubusercontent.com/37025527/38853037-4e2696a2-421c-11e8-9b16-eda47f429860.jpg)   
 There are three widgets in the window. The [room](#room-widget) widget (left), the [robot](#robot-widget) widget (top right) and the [command line](#command-line) widget (bottom left).    
 ## Room widget
-Any size of the room is possible, but larger is obviously slower. The EV3 moves in a grid where both sides of every square side has the size of the longest side of the EV3. The MPU9250 is used to check if the EV3 really has turned 90 degrees and to check if the EV3 moves. (e.g. The acceleration should change if he drives against a wall.)
+Any size of the room is possible, but larger is obviously slower. Only the physics will be a problem in a large room. The EV3 moves in a grid where both sides of every square side has the size of the longest side of the EV3. The MPU9250 is used to check if the EV3 really has turned 90 degrees and to check if the EV3 moves. (e.g. The acceleration should change if he drives against a wall.)
 If the EV3 detects a wall which he detects normaly with the distance sensor he knows that there is a wall and informs the GUI. So the blank image on the GUI turns by and by to a image of the room.
 There are some more ways to find out a wall. If the wall is too low for the distance Sensor, the touch Sensor will be touched. And if the acceleration of the MPU9250 says there is no moving, than the EV3 notices the wall, too.  
           
