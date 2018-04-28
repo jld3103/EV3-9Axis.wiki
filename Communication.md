@@ -9,7 +9,9 @@ A communication has always the same structure. It's starts from the remote with 
 A message is desribed by the class Message and has a channel and a name.      
 The structure of a message is "Channel: name".   
 
-## Channels   
+## Channels  
+The channels aren't final and can be change every time, but this is the overview of the current channels. Not all channels will be use later in the program. But you can use this channels in the command line for more information about the sensors.     
+      
 All channels for questions (always from the Computer):      
 * "touchSensor: "
 * "infraredSensor: "
