@@ -13,7 +13,7 @@ For driving to a specific square in the room we use the search algorithm A*. Thi
 ## Robot widget
 The robot widget displays the EV3 in a 3D graphic. In this graphic all values ​​of the sensors are displayed. For example, the color sensor will be in the color of the underground. The orientation of the 9-axis sensor is also displayed. We use PyOpenGL and PyQt4 to display the 3D graphic. The robot is split in separate objects which are described in [obj](https://de.wikipedia.org/wiki/Wavefront_OBJ) files. For the lightning we calculate the normals of the faces. 
 ## Command line
-The command line widget is a small command line for the bluetooth communication to the EV3. The input has to be in the correct format. This format is described in [communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication#channels). This widget is a specific QTextEdit.
+The command line widget is a small command line for the bluetooth communication to the EV3. The input has to be in the correct format. This format is described in [communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication#channels). This widget is a specific QTextEdit. The command line is for controling the bluetooth communication. Normaly you don't need it, but for testing it is very useful.
 
 _TODO:_
 * Show all barriers in one room
