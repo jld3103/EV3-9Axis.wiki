@@ -7,7 +7,7 @@ To communicate between remote and ev3 we use the [Message](#message) class.
 
 ## Message
 A message is desribed by the class Message and has a [channel](#channels) and a name.      
-The structure of a message is "Channel: name".   
+The structure of a message is "Channel: value".   
 
 ## Channels  
 The channels aren't final and can be change every time, but this is the overview of the current channels. Not all channels will be use later in the program. But you can use this channels in the command line for more information about the sensors.     
