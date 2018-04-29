@@ -3,7 +3,7 @@ The EV3 answers questions and executes commands from the remote.
 # MPU9250 9-Axis sensor
 The MPU9250 is a 9-axis sensor with a 3-axis gyroscope, a 3-axis accelerometer and a 3-axis magnometer. For reading the data of the sensor we use the [FaBo9AXIS-MPU9250-Python](https://github.com/FaBoPlatform/FaBo9AXIS-MPU9250-Python) library. The communication between the 9-axis sensor and the EV3 is via I²C. For more details about the senor you can read the [datasheet](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf).   
    
-We use the [Accelerometer](#Accelerometer) for calculating the speed of the robot and the magnometer and gyroscope for calculating the rotation of the robot (rotate exact 90°).
+We use the [Accelerometer](#accelerometer) for calculating the speed of the robot and the magnometer and gyroscope for calculating the rotation of the robot (rotate exact 90°).
 
 ## Accelerometer
 The acceleromter returns the data in [metre per second squared](https://en.wikipedia.org/wiki/Metre_per_second_squared).
