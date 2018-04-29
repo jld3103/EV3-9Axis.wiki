@@ -14,3 +14,4 @@ All programms on the EV3
 <br><br><br><br>
 **The structure of the project:**
 ![Programm structure](https://cdn.discordapp.com/attachments/419497244400549889/440091870664589312/Programmplan.png)
+In this image you can see the three part of the project: [ev3](https://github.com/jld3103/EV3-9Axis/wiki/EV3) (left), [communication](https://github.com/jld3103/EV3-9Axis/wiki/Communication) (middle) and [remote](https://github.com/jld3103/EV3-9Axis/wiki/Remote) (right).
