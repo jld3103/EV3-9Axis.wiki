@@ -22,7 +22,7 @@ The project could be used to
 The program is able to display the EV3 data in 3 ways:
 1. Display the [room](https://github.com/jld3103/EV3-9Axis/wiki/Remote#room-widget) as a map which the EV3 can discover with some [methods](#controlling)
 2. Display the EV3 in a simple [3D model](https://github.com/jld3103/EV3-9Axis/wiki/Remote#robot-widget) with the current orientation and display actions (e.g. touch sensor press)
-3. Display the data in a [command line](https://github.com/jld3103/EV3-9Axis/wiki/Remote#message-line-edit-widget)
+3. Display the data in a [command line](https://github.com/jld3103/EV3-9Axis/wiki/command-line)
 ***
 ## Controlling
 1. The EV3 can be controlled over the arrow keys on your keyboard
