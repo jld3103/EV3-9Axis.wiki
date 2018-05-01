@@ -16,6 +16,7 @@ All channels for questions (always from the Computer):
 * "calibrate: time:speedLeft:speedRight"
 * "forward: numberOfSquares"   
 * "turn: absPosition"
+* "current: x:y"
 * "touchSensor: "
 * "infraredSensor: "
 * "colorSensor: rgb" / "colorSensor: color"
