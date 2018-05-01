@@ -40,5 +40,8 @@ And all channels for the anwers (always from EV3):
 * "accel: valueX:valueY:valueZ"
 * "gyrol: valueX:valueY:valueZ"
 * "mag: valueX:valueY:valueZ"
+* "calibrateForward: success"
+* "calibrateLeft: success"
+* "calibrateRight: success"
 
 _TODO:_
