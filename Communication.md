@@ -13,6 +13,7 @@ The structure of a message is "Channel: value".
 The channels aren't final and can be change every time, but this is the overview of the current channels. Not all channels will be use later in the program. But you can use this channels in the command line for more information about the sensors. If you would have all updates of a specific sensor, than you can send 'CHANNEL: update'.     
       
 All channels for questions (always from the Computer):   
+* "calibrate: time:speedLeft:speedRight"
 * "forward: numberOfSquares"   
 * "turn: absPosition"
 * "touchSensor: "
