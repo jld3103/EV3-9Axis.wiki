@@ -1,4 +1,4 @@
-# EV3-9Axis project
+# EV3-Navigation project
 
 The [goal](https://github.com/jld3103/EV3-9Axis/wiki/Goal) of our project.
 <br><br><br>
