@@ -1,5 +1,4 @@
-# EV3-Navigator project
-
+# <img src="https://cdn.discordapp.com/attachments/406784895076139008/441683600396779520/Icon.png" width="55"> EV3-Navigator project      
 The [goal](https://github.com/jld3103/EV3-9Axis/wiki/Goal) of our project.
 <br><br><br>
 **The project is split into three parts:**
