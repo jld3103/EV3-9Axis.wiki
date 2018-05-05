@@ -12,5 +12,5 @@ All programms on the EV3
 3D Graphic of the robot
 <br><br><br><br>
 **The structure of the project:**
-![Programm structure](https://cdn.discordapp.com/attachments/419497244400549889/440091870664589312/Programmplan.png)
+![Programm structure](https://camo.githubusercontent.com/df636629c9706820d5934df8e6ef940c73150a72/68747470733a2f2f63646e2e646973636f72646170702e636f6d2f6174746163686d656e74732f3431393439373234343430303534393838392f3434303039313837303636343538393331322f50726f6772616d6d706c616e2e706e67)
 In this image you can see the three part of the project: [ev3](https://github.com/jld3103/EV3-9Axis/wiki/EV3) (left), [communication](https://github.com/jld3103/EV3-Navigator/wiki/Communication) (middle) and [remote](https://github.com/jld3103/EV3-9Axis/wiki/Remote) (right).
