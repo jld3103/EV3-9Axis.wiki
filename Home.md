@@ -1,4 +1,4 @@
-# <img src="https://cdn.discordapp.com/attachments/406784895076139008/441683600396779520/Icon.png" width="55"> EV3-Navigator project      
+# <img src="https://camo.githubusercontent.com/edb3692630cf9a9033e1e4f84f11feac15d1d99d/68747470733a2f2f63646e2e646973636f72646170702e636f6d2f6174746163686d656e74732f3430363738343839353037363133393030382f3434313638333630303339363737393532302f49636f6e2e706e67" width="55"> EV3-Navigator project      
 The [goal](https://github.com/jld3103/EV3-Navigator/wiki/Goal) of our project.
 <br><br><br>
 **The project is split into three parts:**
