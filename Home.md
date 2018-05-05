@@ -9,7 +9,7 @@ Communication between the EV3 and a computer via bluetooth
 All programms on the EV3
 
 ## [Remote](https://github.com/jld3103/EV3-Navigator/wiki/Remote)
-3D Graphic of the robot
+Graphic to control the robot
 <br><br><br><br>
 **The structure of the project:**
 ![Programm structure](https://camo.githubusercontent.com/df636629c9706820d5934df8e6ef940c73150a72/68747470733a2f2f63646e2e646973636f72646170702e636f6d2f6174746163686d656e74732f3431393439373234343430303534393838392f3434303039313837303636343538393331322f50726f6772616d6d706c616e2e706e67)
