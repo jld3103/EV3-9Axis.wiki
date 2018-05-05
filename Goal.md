@@ -2,15 +2,15 @@
 Finn G. and Jan-Luca D.
 ***
 # The first goal
-is to guide the robot through the room by using a remote. The room should be divided up in 20x20 cm squares. In the beginning there is only one square. The robot explores the room and adds new squares from time to time. A square has two states: floor or wall. For driving to a specific square in the room we use the search algorithm [A*](https://en.wikipedia.org/wiki/A*_search_algorithm). Additionally you are able to control the robot with a [command line](https://github.com/jld3103/EV3-9Axis/wiki/Remote#command-line).      
+is to guide the robot through the room by using a remote. The room should be divided up in 20x20 cm squares. In the beginning there is only one square. The robot explores the room and adds new squares from time to time. A square has two states: floor or wall. For driving to a specific square in the room we use the search algorithm [A*](https://en.wikipedia.org/wiki/A*_search_algorithm). Additionally you are able to control the robot with a [command line](https://github.com/jld3103/EV3-Navigator/wiki/Remote#command-line).      
 To realize this we use a few expedients:
 * The MPU9250 9-axis sensor to turn exactly 90°
-* Bluetooth to [communicate](https://github.com/jld3103/EV3-9Axis/wiki/Communication) between remote and EV3
+* Bluetooth to [communicate](https://github.com/jld3103/EV3-Navigator/wiki/Communication) between remote and EV3
 * PyQt4 to display the room and the command line
 ## Intermediate step
 First we would test the physical possibilities of the robot in a small test area. The EV3 starter kit has an underground which is surrounded with a red line. The robot should recognize the red line as a wall. (For this we will need the color-sensor)
 # The second goal
-is only an optional addition for fun wich should show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-9Axis/wiki/Remote#robot-widget). For example: The color sensor should be in the color of measured value and the orientation of the model sould be the orientation of the 9-axis sensor.
+is only an optional addition for fun wich should show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-Navigator/wiki/Remote#robot-widget). For example: The color sensor should be in the color of measured value and the orientation of the model sould be the orientation of the 9-axis sensor.
 ***
 # Usage
 The project could be used to
@@ -20,9 +20,9 @@ The project could be used to
 # Types
 ## Presentation
 The program is able to display the EV3 data in 3 ways:
-1. Display the [room](https://github.com/jld3103/EV3-9Axis/wiki/Remote#room-widget) as a map which the EV3 can discover with some [methods](#controlling)
-2. Display the EV3 in a simple [3D model](https://github.com/jld3103/EV3-9Axis/wiki/Remote#robot-widget) with the current orientation and display actions (e.g. touch sensor press)
-3. Display the data in a [command line](https://github.com/jld3103/EV3-9Axis/wiki/Remote#command-line)
+1. Display the [room](https://github.com/jld3103/EV3-Navigator/wiki/Remote#room-widget) as a map which the EV3 can discover with some [methods](#controlling)
+2. Display the EV3 in a simple [3D model](https://github.com/jld3103/EV3-Navigator/wiki/Remote#robot-widget) with the current orientation and display actions (e.g. touch sensor press)
+3. Display the data in a [command line](https://github.com/jld3103/EV3-Navigator/wiki/Remote#command-line)
 ***
 ## Controlling
 1. The EV3 can be controlled over the arrow keys on your keyboard
