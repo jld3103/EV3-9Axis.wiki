@@ -27,5 +27,5 @@ Examples:
 We use the combination of this two sensors to get the exactly rotation of the robot.
 
 _TODO:_
-* Test the [FaBo9AXIS-MPU9250-Python](https://github.com/FaBoPlatform/FaBo9AXIS-MPU9250-Python) library
+* Communicate between an Arduino and the EV3
 * Add functions for calculating the speed and the exact orientation in degrees
