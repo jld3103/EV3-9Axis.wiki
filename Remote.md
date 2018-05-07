@@ -16,4 +16,4 @@ The robot widget displays the EV3 in a 3D graphic. In this graphic all values â€
 The command line widget is a small command line for the bluetooth communication to the EV3. The input has to be in the correct format. This format is described in [communication](https://github.com/jld3103/EV3-Navigator/wiki/Communication#message). This widget is a specific QTextEdit. The command line is for controling the bluetooth communication. Normaly you don't need it, but for testing it is very useful.
 
 _TODO:_
-* Show all barriers in one room
+* Close the window when ctrl+c is pressed in the console ([Maybe this is a solution](https://www.mail-archive.com/pyqt@riverbankcomputing.com/msg13758.html))
