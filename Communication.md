@@ -19,7 +19,9 @@ All channels for questions (always from the Computer):
 * "path: turn:1|forward:1|..."
 * "current: x:y"
 * "touchSensor: "
+* "distanceSensor: " (Returns the infrared value or the ultra value)
 * "infraredSensor: "
+* "ultraSensor: "
 * "colorSensor: rgb" / "colorSensor: color"
 * "screen: x|y:x|y:..."
 * "motorR: time:speed"
@@ -31,6 +33,8 @@ All channels for questions (always from the Computer):
 And all channels for the answers (always from EV3):
 * "move: nextSquare/turnRight/turnLeft"
 * "touchSensor: value"
+* "distanceSensor: value"
+* "ultraSensor: value"
 * "infraredSensor: value"
 * "colorSensor: valueR:valueG:valueB" / "colorSensor: colorName"
 * "screen: receivedValue"
