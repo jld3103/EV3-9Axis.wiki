@@ -12,27 +12,27 @@ The structure of a message is "Channel: value".
 ## Channels  
 The channels aren't final and can be change every time, but this is the overview of the current channels. Not all channels will be use later in the program. But you can use these channels in the command line for more information about the sensors. If you would have all updates of a specific sensor, than you can send 'CHANNEL: update'.     
       
-All current channels:      
-   
-| Channel | Remote value | EV3 value|
-| :------| :-----------| :-----------|
-| touchSensor |  | value
-| distanceSensor |  | value
-| infraredSensor|  | value
-| ultraSensor|  | value
-| colorSensor | 'rgb' or 'color' | rgbValue or colorName
-| accel | | valueX:valueY:valueZ
-| gyrol | | valueX:valueY:valueZ
-| mag | | valueX:valueY:valueZ
-| path | turn:1\|forward:1\|... | Success
-| current | x:y | 
-| move | _ONLY FROM EV3_ | nextSquare/turnRight/turnLeft
-| screen | x:y\|x:y\|... | Success
-| motorR | time:speed | _ECHO_
-| motorL | time:speed | _ECHO_
+All current channels:       
+       
+| Channel          | Remote value              | EV3 value                     |
+| :----------------| :-------------------------| :-----------------------------|
+| touchSensor      |                           | value
+| distanceSensor   |                           | value
+| infraredSensor   |                           | value
+| ultraSensor      |                           | value
+| colorSensor      | 'rgb' or 'color'          | rgbValue or colorName
+| accel            |                           | valueX:valueY:valueZ
+| gyrol            |                           | valueX:valueY:valueZ
+| mag              |                           | valueX:valueY:valueZ
+| path             | turn:1\|forward:1\|...    | Success
+| current          | x:y                       | 
+| move             | _ONLY FROM EV3_           | nextSquare/turnRight/turnLeft
+| screen           | x:y\|x:y\|...             | Success
+| motorR           | time:speed                | _ECHO_
+| motorL           | time:speed                | _ECHO_
 | calibrateForward | time:speedLeft:speedRight | Success
-| calibrateLeft| time:speedLeft:speedRight | Success
-| calibrateRight| time:speedLeft:speedRight | Success
+| calibrateLeft    | time:speedLeft:speedRight | Success
+| calibrateRight   | time:speedLeft:speedRight | Success
       
 
 _TODO:_
