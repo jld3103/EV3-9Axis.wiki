@@ -2,7 +2,7 @@
 Finn G. and Jan-Luca D.
 ***
 # The first goal
-is to guide the robot through the room by using a remote. The room should be divided up in 20x20 cm squares. In the beginning there is only one square. The robot explores the room and adds new squares from time to time. A square has two states: floor or wall. For driving to a specific square in the room we use the search algorithm [A*](https://en.wikipedia.org/wiki/A*_search_algorithm). Additionally you are able to control the robot with a [command line](https://github.com/jld3103/EV3-Navigator/wiki/Remote#command-line).      
+is to guide the robot through the room by using a remote. The room should be divided up in 30x30 cm squares. In the beginning there is only one square. The robot explores the room and adds new squares from time to time. A square has two states: floor or wall. For driving to a specific square in the room we use the search algorithm [A*](https://en.wikipedia.org/wiki/A*_search_algorithm). Additionally you are able to control the robot with a [command line](https://github.com/jld3103/EV3-Navigator/wiki/Remote#command-line).      
 To realize this we use a few expedients:
 * The MPU9250 9-axis sensor to turn exactly 90°
 * Bluetooth to [communicate](https://github.com/jld3103/EV3-Navigator/wiki/Communication) between remote and EV3
