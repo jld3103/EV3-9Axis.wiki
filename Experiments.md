@@ -15,4 +15,4 @@ The result of this experimence we will see in the next days.
 ## Get the mpu9250 data on the ev3
 In this experiment we try to get the sensor data on the ev3. But between the sensor and the ev3 should be an [arduino](https://www.arduino.cc). The Arduino is a microcontroller board based on the ATmega328. We would communicate between ev3 and arduino via I2C and between arduino and sensor via SPI.     
 ### Construction 
-You need an ev3, an arduino and a mpu9250. To connect the ev3 and the arduino there is a [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/). You only have to connect the cable like this [image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png). 
+You need an ev3, an arduino and a mpu9250. To connect the ev3 and the arduino there is a [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/). You only have to connect the cable like this [image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png). (This article is not ready now)
