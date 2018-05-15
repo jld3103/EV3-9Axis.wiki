@@ -10,7 +10,7 @@ The construction is very simple. You only need a 30 cm tape measure and the ev3.
 You put the ev3 to the start of the tape measure and start the programm. You can try both methods and look which one is better.
 
 ### Result
-The result of this experimence we will see in the next days.      
+Setting time and speed is more accurate at higher speeds than driving to an absolute position. In the first variant there is a deviation  of about 0.5 cm and the other method has a deviation of about 1 cm. So the result is that the first method is better and we will use this in our project.
       
 ## Get the mpu9250 data on the ev3
 In this experiment we try to get the sensor data on the ev3. But between the sensor and the ev3 should be an [arduino](https://www.arduino.cc). The Arduino is a microcontroller board based on the ATmega328. We would communicate between ev3 and arduino via I2C and between arduino and sensor via SPI.     
