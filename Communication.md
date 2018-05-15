@@ -25,7 +25,7 @@ All current channels:
 | gyrol            |                           | valueX:valueY:valueZ
 | mag              |                           | valueX:valueY:valueZ
 | path             | turn:1\|forward:1\|...    | Success
-| current          | x:y                       | x:y
+| current          | x:y:orientation           | x:y:orientation
 | move             | _ONLY FROM EV3_           | nextSquare/turnRight/turnLeft
 | screen           | x:y\|x:y\|...             | Success
 | motorR           | time:speed                | _ECHO_
