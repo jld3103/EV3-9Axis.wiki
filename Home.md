@@ -5,7 +5,7 @@ You can find three parts in our project. The [EV3](https://github.com/jld3103/EV
    
 To improve our project we do some [experiments](https://github.com/jld3103/EV3-Navigator/wiki/Experiments) which you can also find in this wiki.     
       
-You can see all changes to this project [here](https://github.com/jld3103/EV3-Navigator/network).
+You can see all changes to this project [here](https://github.com/jld3103/EV3-Navigator/commits/master).
       
 ## The structure of the project
 ![Programm structure](https://cdn.discordapp.com/attachments/406784895076139008/445568305558847488/Programmplan.png)
