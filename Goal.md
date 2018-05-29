@@ -8,10 +8,12 @@ To realize this we use a few expedients:
 * Bluetooth to [communicate](https://github.com/jld3103/EV3-Navigator/wiki/Communication) between remote and EV3
 * PyQt4 to display the room and the command line
 ## Intermediate step
-First we would test the physical possibilities of the robot in a small test area. The EV3 starter kit has an underground which is surrounded with a red line. The robot should recognize the red line as a wall. (For this we will need the color-sensor)
-# The second goal
-~~is only an optional addition for fun which should show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-Navigator/wiki/Remote#robot-widget). For example: The color sensor should be in the color of measured value and the orientation of the model should be the orientation of the 9-axis sensor.~~  
+~~First we would test the physical possibilities of the robot in a small test area. The EV3 starter kit has an underground which is surrounded with a red line. The robot should recognize the red line as a wall. (For this we will need the color-sensor)~~  
 We won't do this anymore, because this experiment can be directly ported to the distance sensor and not the color sensor, so this isn't useful.
+# The second goal
+is only an optional addition for fun which should show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-Navigator/wiki/Remote#robot-widget). For example: The color sensor should be in the color of measured value and the orientation of the model should be the orientation of the 9-axis sensor.
+***
+# Taskflow
 ***
 # Usage
 The project could be used to
