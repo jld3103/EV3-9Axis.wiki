@@ -32,6 +32,3 @@ All current channels:
 | calibrateForward | time:speedLeft:speedRight | Success
 | calibrateLeft    | time:speedLeft:speedRight | Success
 | calibrateRight   | time:speedLeft:speedRight | Success
-      
-
-_TODO:_
