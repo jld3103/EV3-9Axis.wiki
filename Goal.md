@@ -14,6 +14,13 @@ We won't do this anymore, because this experiment can be directly ported to the 
 is only an optional addition for fun which should show all values of the EV3 sensors in a [3D model](https://github.com/jld3103/EV3-Navigator/wiki/Remote#robot-widget). For example: The color sensor should be in the color of measured value and the orientation of the model should be the orientation of the 9-axis sensor.
 ***
 # Taskflow
+1. The user selects the destination of the EV3.
+2. The A* algorithm calculates the path.
+3. If the path is possible the remote sends the path to the EV3 else if shows an alert.
+4. The EV3 splits the path in single commands.
+5. The EV3 executes the commands one after another and informs the remote about position and orientation changes.  
+   * If the EV3 detects an obstacle on the path it sends an alert to the remote.  
+   * Then the remote registers the obstacle on the grid and restarts at task 2.
 ***
 # Usage
 The project could be used to
