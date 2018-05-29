@@ -5,6 +5,20 @@ The [MPU9250](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A
    
 We use the [Accelerometer](#accelerometer) for calculating the speed of the robot and the magnometer and gyroscope for calculating the rotation of the robot (rotate exact 90°).
 
+## Connecting the sensor
+You will need an arduino and a mpu9250. To connect the ev3 and the arduino there is a [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/). You only have to connect the cable like in this [image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png). And for the SPI communication between the arduino and the ev3 you have to connect the following pins:  
+        
+| MPU9250   | Arduino Uno   |
+| :-------- | :------------ |
+| VCC       | 3.3V          |
+| GND       | GND           |
+| SCL       | SCK (Pin 13)  |
+| SDA       | MOSI (Pin 11) |
+| AD0       | MISO (Pin 12) |
+| NCS       | SS (Pin 10)   |
+| FSYNC     | GND           |     
+     
+
 ## Accelerometer
 The acceleromter returns the data in [metre per second squared](https://en.wikipedia.org/wiki/Metre_per_second_squared).
 From the acceleration you can calculate the traveled distance using this formula:
