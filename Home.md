@@ -10,3 +10,4 @@ You can see all changes to this project [here](https://github.com/jld3103/EV3-Na
 ## The structure of the project
 ![Programm structure](https://camo.githubusercontent.com/bf22d67838295c09b9977b6861f9f1f5a57f7d0d/68747470733a2f2f63646e2e646973636f72646170702e636f6d2f6174746163686d656e74732f3430363738343839353037363133393030382f3434353536383330353535383834373438382f50726f6772616d6d706c616e2e706e67)
 In this image you can see the three part of the project: [ev3](https://github.com/jld3103/EV3-Navigator/wiki/EV3) (left), [communication](https://github.com/jld3103/EV3-Navigator/wiki/Communication) (middle) and [remote](https://github.com/jld3103/EV3-Navigator/wiki/Remote) (right).
+      
