@@ -25,7 +25,7 @@ All current channels:
 | gyrol            |                           | valueX:valueY:valueZ
 | mag              |                           | valueX:valueY:valueZ
 | wall             |                           | x:y
-| path             | 'stop' or 'turn:1\|forward:1\|...' |'Success' / 'failed' / 'error'
+| path             | 'stop' or 'turn:1\|forward:1\|...' |'Success' / 'failed' / 'error' / 'stopped'
 | current          | x:y:orientation           | x:y:orientation
 | screen           | x:y\|x:y\|...             | Success
 | motorR           | time:speed                | _ECHO_
