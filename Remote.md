@@ -2,7 +2,7 @@
 # PyQt4 for the design
 For the GUI we use [PyQt4](https://wiki.python.org/moin/PyQt). PyQt is one of the two most popular Python bindings for the Qt cross-platform GUI/XML/SQL C++ framework.      
 
-![GUI](https://user-images.githubusercontent.com/37025527/38853037-4e2696a2-421c-11e8-9b16-eda47f429860.jpg)   
+![GUI](img/screen.png)   
 There are three widgets in the window. The [room](#room-widget) widget (left), the [robot](#robot-widget) widget (top right) and the [command line](#command-line) widget (bottom left).    
 ## Room widget
 Any size of the room is possible, but larger is obviously slower and the physics will be a problem in a large room. The EV3 moves in a grid where both sides of every square side have the size of the longest side of the EV3. The MPU9250 is used to check if the EV3 really has turned 90 degrees and to check if the EV3 moves. (e.g. The acceleration should change if he drives against a wall.)
