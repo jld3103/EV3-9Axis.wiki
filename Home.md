@@ -12,8 +12,8 @@ Das Projekt kann für die Navigation im Auto genutzt werden. Aktuell gibt es seh
 3.	Falls der Pfad möglich ist sendet der PC ihn an den EV3. Ansonsten warnt er den Benutzer.
 4.	Der EV3 teilt den Pfad in die einzelnen Kommandos auf.
 5.	Der EV3 führ die Kommandos alle nacheinander aus und informiert den PC über die aktuelle Position und Orientierung.
-o	Falls ein Kommando aufgrund eines Hindernisses nicht ausgeführt werden kann, sendet der EV3 das Hindernis an den PC.
-o	Der PC trägt das Hindernis ein und startet bei Punkt 2 neu. 
+	* Falls ein Kommando aufgrund eines Hindernisses nicht ausgeführt werden kann, sendet der EV3 das Hindernis an den PC.
+	* Der PC trägt das Hindernis ein und startet bei Punkt 2 neu. 
 
 ## Erkennen eines Hindernisses
 Um ein Hindernis zu erkennen nutzen wir mehrere Methoden. Im Normalfall sollte es so sein, dass der Roboter über den Distanzsensor (Infrarot oder Ultraschall) das Hindernis wahrnimmt, doch es kann passieren, dass das Hindernis zu niedrig oder zu schmal ist um wahrgenommen zu werden. In diesen Fällen wird der Tastsensor aktiviert und der Roboter bekommt das Hindernis ebenfalls mit. Die Distanz ab der der Roboter ein Hindernis wahrnimmt, kann man in der Benutzeroberfläche in der Menübar unter dem Punkt "Calibrate distance" einstellen (Genaueres im Abschnitt [Kalibrieren](#kalibrieren)).      
