@@ -1,15 +1,15 @@
 # EV3-Navigator
 Von Jan-Luca D. und Finn G.      
 ## Projektbeschreibung
-In unserem Projekt geht es um einen Roboter der mit Hilfe einer Benutzeroberfläche auf einem Computer durch den Raum geleitet wird. Der Roboter weiß anfangs nicht wie groß der Raum ist und geht von einem unendlich großen leeren Raum aus. Der Benutzer kann in der Oberfläche den aktuell bekannten Raum sehen und durch aussuchen eines Ziels den Roboter an bestimmt stellen im Raum leiten. Während des Fahrens erkundet der Roboter den Raum und meldet über Bluetooth alle Hindernisse die den Weg blockieren. Somit entsteht mit der Zeit ein immer genaueres Bild vom gesamten Raum. Der Raum wird in 30 x 30 cm großen Quadraten dargestellt. Jedes Quadrat hat 2 Zustände: Frei und belegt (Wand). Um den schnellsten Weg um alle Wände durch den Raum zu finde nutzen wir den Suchalgorithmus A*.      
+In unserem Projekt geht es um einen Roboter der mit Hilfe einer [Benutzeroberfläche](#benutzeroberfläche) auf einem Computer durch den [Raum](#raum-widget) geleitet wird. Der Roboter weiß anfangs nicht wie groß der Raum ist und geht von einem unendlich großen leeren Raum aus. Der Benutzer kann in der Oberfläche den aktuell bekannten Raum sehen und durch aussuchen eines Ziels den Roboter an bestimmt stellen im Raum leiten. Während des Fahrens erkundet der Roboter den Raum und meldet über Bluetooth alle Hindernisse die den Weg blockieren. Somit entsteht mit der Zeit ein immer genaueres Bild vom gesamten Raum. Der Raum wird in 30 x 30 cm großen Quadraten dargestellt. Jedes Quadrat hat 2 Zustände: Frei und belegt (Wand). Um den schnellsten Weg um alle Wände durch den Raum zu finde nutzen wir den Suchalgorithmus A*.      
 
 ## Reale Situation
 Das Projekt kann für die Navigation im Auto genutzt werden. Aktuell gibt es sehr viele Experimente mit autonomen Autos, die vollständig computergesteuert fahren sollen. Wir versuchen dies auch in einem kleinen Maßstab mit dem ev3, aber unser Projekt ist nur ein Modell und kann mit unseren Mitteln nicht die nötige Genauigkeit für die Realität bieten.     
 
 ## Programmablauf
 1.	Der Benutzer markiert ein Ziel für den EV3.
-2.	Der A* Algorithmus sucht den schnellsten Weg zum markierten Ziel.
-3.	Falls der Pfad möglich ist sendet der PC ihn an den EV3. Ansonsten warnt er den Benutzer.
+2.	Der [A* Algorithmus](#a-algorithmus) sucht den schnellsten Weg zum markierten Ziel.
+3.	Falls der Pfad möglich ist sendet der PC ihn an den EV3. Ansonsten informiert er den Benutzer.
 4.	Der EV3 teilt den Pfad in die einzelnen Kommandos auf.
 5.	Der EV3 führ die Kommandos alle nacheinander aus und informiert den PC über die aktuelle Position und Orientierung.
 	* Falls ein Kommando aufgrund eines Hindernisses nicht ausgeführt werden kann, sendet der EV3 das Hindernis an den PC.
@@ -38,9 +38,9 @@ In diesem Bild sieht man die Komplette Programmstruktur (9-axis Sensor und MPU92
 Die Benutzeroberfläche stellen wir mit Hilfe von [PyQt](https://wiki.python.org/moin/PyQt) da. PyQt ist eine umfangreiche Python Graphik Bibliothek.      
 Im folgenden Bild sehen Sie ein Screenshot von der Benutzeroberfläche:      
 ![Programm](https://raw.githubusercontent.com/wiki/jld3103/EV3-Navigator/img/screen.png)      
-In diesem Screenshot sehen Sie 3 Widgets: Room (Links), 3D Roboter (Rechts oben) und die Kommandozeile (Rechts unten)
+In diesem Screenshot sehen Sie 3 Widgets: Raum (Links), 3D Roboter (Rechts oben) und die Kommandozeile (Rechts unten)
 
-### Room Widget
+### Raum Widget
 In dem room Widget wird der aktuell bekannte Raum dargestellt. Dieser Raum wird in einem zweidimensionalem Array dargestellt und besteht aus beliebig vielen Quadraten. Jedes Quadrat kann in einer von 7 verschiedenen Farben dargestellt werden, welche alle eine unterschiedliche Bedeutung haben.      
 Alle Bedeutungen der Farben: **Gelb**: Aktuelle Position des Roboters; **Blau**: Der Pfad, den der Roboter gerade Fährt; **Hellblau**: Der Pfad, der genommen wird wenn man die Endposition auswählt; **Weiß**: Hindernisse; **Grau**: Boden; **Grün**: Quadrate die als nächstes vom A* Algorithmus genommen werden könnten; **Rot**: Quadrate die mit dem A* Algorithmus nicht zum Ziel geführt haben. Zusätzlich gibt es immer ein rotes Dreieck auf dem gelben Quadrat, was die Orientierung der Roboters anzeigt.      
 Das room Widget hat einige Funktionen. Durch einen einfachen Links klick, wählt man den hellblau vorgeschlagenen Pfad aus und wenn man während eines Linksklick die Maus bewegt, kann man die Karte des Raumes bewegen. Zusätzlich gibt es die Möglichkeit rein und raus zu zoomen. Ein rechtsklick öffnet ein Kontextmenü mit weitern Möglichkeiten. Dort kann man den kompletten Raum zurücksetzen, Start- und Endposition des Pfades setzen und den aktuell ausgeführten Pfad stoppen.
