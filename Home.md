@@ -85,7 +85,45 @@ Eine Nachricht hat immer dasselbe Format: „KANAL: WERT“. Eine Überschicht �
 | calibrateDistance| Distanz                  | Success
 
 ### EV3 und PC verbinden
-Um die Verbindung zwischen den beiden Geräten herzustellen müssen beide Geräte miteinander Gekoppelt sein und auf dem EV3 die Option „visible“ in „All Network Connections“ / „Bluetooth“ aktiviert sein. Wenn das alles der Fall ist und der Server auf dem EV3 gestartet ist (Die Datei „runNavigator.sh“ in home starten) kann man die Benutzeroberfläche starten. In der Statuszeile sieht man „Connecting…“ bis der PC sich zum EV3 verbunden hat (Dies kann eine Weile dauern). Ist das Programm schon gestartet, kann man sich auch unter dem Punkt „Bluetooth“ / „Connect“ verbinden.      
+Um die Verbindung zwischen den beiden Geräten herzustellen müssen beide Geräte miteinander Gekoppelt sein und auf dem EV3 die Option „visible“ in „All Network Connections“ / „Bluetooth“ aktiviert sein. Wenn das alles der Fall ist und der Server auf dem EV3 gestartet ist (Die Datei „runNavigator.sh“ in home starten) kann man die Benutzeroberfläche starten. In der Statuszeile sieht man „Connecting…“ bis der PC sich zum EV3 verbunden hat (Dies kann eine Weile dauern). Ist das Programm schon gestartet, kann man sich auch unter dem Punkt „Bluetooth“ / „Connect“ verbinden.
+
+## Experimente
+Im Verlauf unseres Projektes haben wir ein paar Experimente durchgeführt um an unser beschriebenes Ziel zu kommen. In den folgenden Abschnitten sind diese genauer erläutert. 
+    
+### Verbessern der Motorgenauigkeit
+In diesem Experiment probieren wir zwei unterschiedliche Methoden zum Ansteuern der Motoren aus. Die beiden Möglichkeiten sind die Zeit und Geschwindigkeit von den Motoren zu setzen oder die Motoren zu einer bestimmten Tacho Position zu fahren. Bei beiden Optionen müssen die Motoren vorher Kalibriert werden um die gewünschte Distanz möglichst genau zu fahren, was wir später mit einem extra Dialog unter dem Punkt „EV3/CalibrateForward“  in der Menüleiste der Benutzeroberfläche gelöst haben. Doch in diesem Experiment muss man die Kalibrierung dem Programm übergeben.
+Um herauszufinden welche Methode genauer ist, haben wir ein kleines [Testprogramm](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/motorAccuracy.py) geschrieben.
+#### Aufbau 
+Der Aufbau dieses Experiments ist sehr einfach. Man braucht einfach nur ein 30 cm Maßband und einen EV3. Den EV3 muss man möglichst parallel zum Maßband stellen um festzustellen ob der Roboter geradeaus fährt. Je nachdem welche der beiden Methoden man testen möchte, muss man in der Zeile 46 des Programmes den richtigen Funktionsnamen einsetzen (tachoPosition oder timeAndSpeed).
+
+#### Ausführung
+Wenn alles so aufgebaut ist, wie [oben](#aufbau) beschrieben, muss man das [Testprogramm](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/motorAccuracy.py) mit den Argumenten Zeit, Geschwindigkeit rechts und Geschwindigkeit links bzw. Geschwindigkeit, Tachoeinheiten rechts und Tachoeinheiten links aufrufen. Dann muss man nur noch beobachten bei welcher Variante der Roboter genauer am Ziel ankommt.
+
+#### Ergebnis
+Das Ergebnis von unserem Experiment ist, dass man mit dem setzen der Zeit und Geschwindigkeit auf bessere Ergebnisse kommt als mit dem setzen der Tachoeinheit. Hierbei handelt es sich um einen Unterschied von ca. einem cm. Also werden wir in unserem Projekt Variante eins benutzen.
+      
+### Die MPU9250-Daten auf dem EV3 empfangen
+In diesem Experiment versuchen wir die Daten des 9-Axen Sensors auf dem EV3 zu empfangen. Wir kommunizieren nicht auf dem direkten Weg sondern über einen Arduino.
+(In this experiment we try to get the  sensor data on the ev3. But between the sensor and the ev3 should be an [arduino](https://www.arduino.cc). The Arduino is a microcontroller board based on the ATmega328. We would communicate between ev3 and arduino via I2C and between arduino and sensor via SPI.     
+### Construction 
+You need an ev3, an arduino and a mpu9250. To connect the ev3 and the arduino there is a [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/). You only have to connect the cable like in this [image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png). And for the SPI communication between the arduino and the ev3 you have to connect the following pins:  
+        
+| MPU9250   | Arduino Uno   |
+| :-------- | :------------ |
+| VCC       | 3.3V          |
+| GND       | GND           |
+| SCL       | SCK (Pin 13)  |
+| SDA       | MOSI (Pin 11) |
+| AD0       | MISO (Pin 12) |
+| NCS       | SS (Pin 10)   |
+| FSYNC     | GND           |     
+     
+### Execution
+If everything is connected and on the arduino is running [this](https://github.com/jld3103/EV3-Navigator/blob/master/arduino/main.cpp) program, you can start the [receive](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/receive.py) file in the experience folder. You have to give an argument ("A" / "G" / "M" / "T") in the commandline to start the program. This argument define which data will be read of the sensor.
+
+### Result
+The result is that you can see the the sensor data in the command line like this: "0.14:0.01:0.00". The ':' divides the three axis. )
+Dieser Artikel ist noch nicht Fertig und muss noch ausführlich beschrieben werden.
 
 ## Arbeitsaufteilung      
 Die Arbeitsaufteilung ist in unserem Projekt sehr flexibel und ist nur Insgesamt gesehen. Jan-Luca D. kümmert sich um den Algorithmus und Finn G. sich um die Benutzeroberfläche. Um die Kommunikation und den EV3 kümmern wir uns beide. Es kann aber trotzdem sein, dass der eine auch beim Anderem geholfen hat Fehler zu fixen.
