@@ -54,6 +54,9 @@ Die Kommandozeile dient vor allem zum Debuggen. In der Kommandozeile wird die Ko
 Um in der Kommandozeile bei sehr vielen Nachrichten noch den Überblick zu behalten haben wir 3 Filterfunktionen eingebaut. Dies können Sie in der Menüleiste unter dem Punkt „Command line“ finden. Dort kannst du entweder alle gesendeten und oder alle empfangenen Nachrichten ausblenden. Zusätzlich gibt es einen etwas feineren Filter, mit dem Sie einzelne Channels ausfiltern können. Dazu klicken sie einfach auf den Menüpunkt „Manage channel filter“  und geben sie oben links im Eingabefeld den gewünschten Channel ein. Dann können sie ihn mit „Add“ einfach hinzufügen. Um ein filter wieder zu entfernen selektieren sie ihn und klicken die „Delete“. Abschließend müssen sie den Dialog mit „Ok“ beenden und alle neuen Nachrichten mit dem angegebenen Filter werden nicht mehr angezeigt.      
 Falls ihnen zu viele Nachrichten in der Kommandozeile sind können sie diese mit dem Befehl „clear“ einfach wieder leeren.
 
+## A* Algorithmus
+Dieser Artikel wird noch von Jan-Luca D. geschrieben
+
 ## Kommunikation
 Um in unserem Projekt zwischen dem EV3 und dem PC kommunizieren zu können nutzen wir Bluetooth. Über Bluetooth senden wir alle Befehle an den EV3 und erhalten die jeweiligen Antworten dafür. Bei uns ist der EV3 der Server und muss daher immer gestartet damit sich der PC verbinden kann. Hat sich der PC einmal erfolgreich zum EV3 verbunden merkt er sich die MAC Adresse in der Text Datei „.mac.txt“ und versucht beim nächsten sich wieder zu dieser Adresse zu Verbinden.
 
@@ -86,3 +89,5 @@ Um die Verbindung zwischen den beiden Geräten herzustellen müssen beide Gerät
 
 ## Arbeitsaufteilung      
 Die Arbeitsaufteilung ist in unserem Projekt sehr flexibel und ist nur Insgesamt gesehen. Jan-Luca D. kümmert sich um den Algorithmus und Finn G. sich um die Benutzeroberfläche. Um die Kommunikation und den EV3 kümmern wir uns beide. Es kann aber trotzdem sein, dass der eine auch beim Anderem geholfen hat Fehler zu fixen.
+
+
