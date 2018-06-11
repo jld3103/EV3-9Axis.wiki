@@ -1,1 +1,1 @@
-This project is created by Jan-Luca D. and Finn G.
+Dieses Projekt wurde von Jan-Luca D. und Finn G erstellt.
