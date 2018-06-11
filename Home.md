@@ -103,4 +103,4 @@ Das Ergebnis des Experiments ist, dass man in der Konsole zum Beispiel eine Ausg
 Die Arbeitsaufteilung ist in unserem Projekt sehr flexibel und ist nur Insgesamt gesehen. Jan-Luca D. kümmert sich um den Algorithmus und Finn G. sich um die Benutzeroberfläche. Um die Kommunikation und den EV3 kümmern wir uns beide. Es kann aber trotzdem sein, dass der eine auch beim Anderem geholfen hat Fehler zu fixen.
 
 ## Aufteilung der Projektbeschreibung
-In der Projektbeschreibung beschreibt Jan-Luca D. den Algorithmus und die Kommunikation un Finn beschreibt die Benutzeroberfläche und erstellt die Struktur.
+In der Projektbeschreibung beschreibt Jan-Luca D. den Algorithmus und Finn G. erklärt die Abläufe des Robters, z.B. wie der EV3 den Pfad ausführt oder wie er Hindernisse erkennt.
