@@ -15,16 +15,6 @@ Das Projekt kann für die Navigation im Auto genutzt werden. Aktuell gibt es seh
 	* Falls ein Kommando aufgrund eines Hindernisses nicht ausgeführt werden kann, sendet der EV3 das Hindernis an den PC.
 	* Der PC trägt das Hindernis ein und startet bei Punkt 2 neu. 
 
-## Erkennen eines Hindernisses
-Um ein Hindernis zu erkennen nutzen wir mehrere Methoden. Im Normalfall sollte es so sein, dass der Roboter über den Distanzsensor (Infrarot oder Ultraschall) das Hindernis wahrnimmt, doch es kann passieren, dass das Hindernis zu niedrig oder zu schmal ist um wahrgenommen zu werden. In diesen Fällen wird der Tastsensor aktiviert und der Roboter bekommt das Hindernis ebenfalls mit. Die Distanz ab der der Roboter ein Hindernis wahrnimmt, kann man in der Benutzeroberfläche in der Menübar unter dem Punkt "Calibrate distance" einstellen (Genaueres im Abschnitt [Kalibrieren](#kalibrieren)).      
-Vor dem vorwärts fahren prüft der Roboter immer ob das nächste Quadrat belegt ist oder nicht (Mit dem Distanzsensor). Während der Fahrt wird nur noch auf den Tastsensor geachtet, da man nicht genau weiß welche Distanz zum nächsten Quadrat gehört. Falls während der Fahrt der Tastsensor aktiviert wird, fährt der Roboter wieder zu der Start Position des jeweiligen Kommandos zurück.      
-Bei der Drehung wird nur auf den Tastsensor geachtet und zusätzlich sollen die Gyro-Daten mit einbezogen werden. Mehr dazu im Abschnitt [90° Drehen](#90-drehen)      
-
-## 90° Drehen
-Um mit dem Roboter immer genau 90° nach rechts oder links zu drehen nutzen wir ein Gyroskop. Das Gyroskop gibt uns immer die aktuelle Rotation in Grad gegenüber der Einschaltposition zurück. Somit können wir vor dem Drehen die aktuelle Rotation messen und solange drehen, bis der Roboter exakt 90° nach rechts oder links gedreht hat. 
-Während des Drehens überprüfen wir zusätzlich den Tastsensor. Wenn der aktiviert wird dreht der Roboter sich wieder in die Ursprungsposition zurück und meldet einen Fehler, da eigentlich in diesem Quadrat keine Wand sein sollte und er sich so eigentlich in einer Wand befindet.      
-Ein weiteres Verfahren soll sein, dass der Roboter prüft, ob er sich überhaupt dreht, oder ob er aus irgendeinem Grund blockiert wird und so wie bei der Aktivierung des Tastsensors vorgehen sollte.       
-
 ## Kalibrieren
 Je nachdem wie voll der Akku ist oder was es für einen Untergrund gibt kann es sein, dass der Roboter sich unterschiedlich verhält. Dieses Problem haben wir auf eine recht simple Art und Weise gelöst. Wir haben unter dem Punkt EV3 in der Menüleiste der Benutzeroberfläche alle EV3 Einstellungen aufgelistet. Derzeit sind es nur 2 Punkte um das vorwärts Fahren und den Distanzsensor zu Kalibrieren. Um die Kalibrierung auszuführen, wählen sie einfach den richtigen Unterpunkt aus und verschieben sie die Schieberegler so lange bis Sie das gewünschte Ergebnis haben.       
 Beim Kalibrieren des vorwärts Fahren müssen sie die Geschwindigkeit des rechten und linken Motors einstellen und die Zeit wie lange der Roboter fahren soll. Um die aktuellen Einstellungen zu testen klicken sie einfach auf den „Try“ Button. Machen sie dies solange, bis der Roboter exakt 30 cm nach vorne fährt.       
