@@ -33,5 +33,19 @@ Sollte der g-Wert des Nachbarquadrats erhöht worden sein, so wird der [h-Wert](
 Wenn der Algorithmus das Ziel erreicht hat, wird der Pfad zusammengestellt, indem der Algorithmus rückwärts die gespeicherten Quadrate vom Endpunkt bis zum Startpunkt entlang geht und diese aufnimmt.  
 
 ## Heuristik
+Die Heuristik berechnet die Strecke zwischen zwischen 2 Punkten, indem sie den Betrag der voneinander abgezogenen x-Koordinaten zu dem Betrag der voneinander abgezogenen y-Koordinaten addiert.
+```python
+def heuristic(self, a, b):
+    """Calculate the distance to the end square"""
+    return abs(a.x() - b.x()) + abs(a.y() - b.y())
+```
+"a" und "b" sind hierbei die beiden erwähnten Punkte und "abs" ist eine Funktion die den absoluten Wert/Betrag berechnet.  
+Die Heuristik muss immer ein Ergebnis zurückliefern, dass niedriger ist als das tatsächliche, damit es keine "bösen" Überraschungen gibt.
 
 ## g, h, f
+### g
+Der g-Wert speichert den vom Startpunkt aus zurückgelegten Weg in Quadraten. Dieser Wert ist immer genau.
+### h
+Der g-Wert speichert die [Heuristik](#heuristik).
+### f
+Der f-Wert ist der g-Wert und er h-Wert zusammengenommen. Anhand ihm wird die Strecke ausgerechnet, die der Pfad braucht. Je kleiner der f-Wert ist, desto besser scheint dieser Pfad für den Algorithmus zu sein.
