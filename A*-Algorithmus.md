@@ -56,7 +56,7 @@ Es wird die Richtung zwischen jedem Quadrat und dem nächsten andhand der Koordi
 Wenn die neue Orientierung die selbe wie die alte ist, so trägt der Algorithmus "Vorwärts" als nächsten Befehl ein.  
 Wenn die Orientierung eine andere ist als die vorherige, so wird nur eingetragen, dass der EV3 sich drehen soll und ihm wird übergeben in welche Richtung.  
 
-Nachdem der ganze Pfad abgehandelt wurde, werden die Befehle zum EV3 gesendet, der die Befehle umsetzt.
+Nachdem der ganze Pfad abgehandelt wurde, werden die Befehle zum EV3 gesendet, der die [Befehle umsetzt](https://github.com/jld3103/EV3-Navigator/wiki/Ausf%C3%BChren-eines-Pfads).
 
 ## Demo
 [Hier](https://projects.lohl1kohl.de/AStar/) findest du eine kleine Live-Demo, bei der die Karten zufällig generiert wurde. Sobald der Algorithmus merkt, dass es keine Lösung gibt, lädt er die Demo neu.
