@@ -8,7 +8,7 @@ Das Projekt kann für die Navigation im Auto genutzt werden. Aktuell gibt es seh
 
 ## Programmablauf
 1.	Der Benutzer markiert ein Ziel für den EV3.
-2.	Der [A* Algorithmus](#a-algorithmus) sucht den schnellsten Weg zum markierten Ziel.
+2.	Der [A* Algorithmus](https://github.com/jld3103/EV3-Navigator/wiki/A*) sucht den schnellsten Weg zum markierten Ziel.
 3.	Falls der Pfad möglich ist sendet der PC ihn an den EV3. Ansonsten informiert er den Benutzer.
 4.	Der EV3 teilt den Pfad in die einzelnen Kommandos auf.
 5.	Der EV3 führ die Kommandos alle nacheinander aus und informiert den PC über die aktuelle Position und Orientierung.
@@ -43,9 +43,6 @@ Dieses Widget dient vor allem zur Überschicht der vom Roboter wahrgenommenen We
 Die Kommandozeile dient vor allem zum Debuggen. In der Kommandozeile wird die Komplette Bluetooth Kommunikation angezeigt. Wie genau diese Befehle aufgebaut sind wird im Abschnitt „Kommunikation“ genauer beschrieben. Hier gibt es auch die Möglichkeit eigene Befehle zu schreiben und zu senden. Ein Kommando kann in 3 verschiedenen Farben dargestellt werden: Rot: empfangen; Grün: zum ev3 gesendet und Schwarz: selbst geschrieben.       
 Um in der Kommandozeile bei sehr vielen Nachrichten noch den Überblick zu behalten haben wir 3 Filterfunktionen eingebaut. Dies können Sie in der Menüleiste unter dem Punkt „Command line“ finden. Dort kannst du entweder alle gesendeten und oder alle empfangenen Nachrichten ausblenden. Zusätzlich gibt es einen etwas feineren Filter, mit dem Sie einzelne Channels ausfiltern können. Dazu klicken sie einfach auf den Menüpunkt „Manage channel filter“  und geben sie oben links im Eingabefeld den gewünschten Channel ein. Dann können sie ihn mit „Add“ einfach hinzufügen. Um ein filter wieder zu entfernen selektieren sie ihn und klicken die „Delete“. Abschließend müssen sie den Dialog mit „Ok“ beenden und alle neuen Nachrichten mit dem angegebenen Filter werden nicht mehr angezeigt.      
 Falls ihnen zu viele Nachrichten in der Kommandozeile sind können sie diese mit dem Befehl „clear“ einfach wieder leeren.
-
-## A* Algorithmus
-Dieser Artikel wird noch von Jan-Luca D. geschrieben
 
 ## Kommunikation
 Um in unserem Projekt zwischen dem EV3 und dem PC kommunizieren zu können nutzen wir Bluetooth. Über Bluetooth senden wir alle Befehle an den EV3 und erhalten die jeweiligen Antworten dafür. Bei uns ist der EV3 der Server und muss daher immer gestartet damit sich der PC verbinden kann. Hat sich der PC einmal erfolgreich zum EV3 verbunden merkt er sich die MAC Adresse in der Text Datei „.mac.txt“ und versucht beim nächsten sich wieder zu dieser Adresse zu Verbinden.
