@@ -13,3 +13,25 @@ Sobald der EV3 ein Hindernis erkennt, dass für ihn am Rand des erkannten Raumes
 
 ## Speicherung des erkannten Raumes
 Wenn das Programm geschlossen wird, speichert es den erkannten Raum, um sich beim nächsten Mal besser/schneller im Raum zurechtzufinden. Diese Speicherung kann überschrieben werden, falls ein neuer Raum benutzt wird oder der Nutzer bemerkt, dass die Hindernisse ungenau platziert wurden.
+
+# Ablauf des Algorithmus
+Der Algorithmus verwendet zwei Listen ("Sets") in denen er Quadrate speichern kann.
+Als erstes werden alle "alten" Algorithmus Daten zurück gesetzt. Danach wird der Startpunkt in das Openset gefügt.
+Dann beginnt eine while-Schleife:  
+
+Wenn die Anzahl der Quadrate im Openset 0 ist, wird die while-Schleife und der Algorithmus abgebrochen, weil es keinen Pfad zum Endpunkt gibt.  
+Danach wird im Openset nach einem Quadrat gesucht, dass einen kürzeren Weg zum Endpunkt hat als das Quadrat mit dem aktuell kürzesten Weg.
+Ist das Quadrat mit dem kürzesten Weg der Endpunkt, so hat der Algorithmus das Ziel erreicht.  
+Dann wird das aktuelle Quadrat aus dem Openset entfernt und in das Closedset hinzugefügt.  
+Nun wird mit jedem Nachbarquadrat des aktuellen Quadrats dies gemacht:  
+
+Wenn das Nachbarquadrat nicht im Closedset ist und keine Wand ist, wird der [g-Wert](#g-h-f) des aktuellen Quadrats temporär um 1 erhöht.  
+Wenn das Nachbarquadrat dann auch noch im Openset ist und der temporäre g-Wert kleiner als der g-Wert des Nachbarquadrats ist, so wird der g-Wert des Nachbarn zum temporären g-Wert des aktuellen Quadrats.  
+Doch wenn das Nachbarquadrat nicht im Openset ist, so wird der g-Wert des Nachbarquadrats zum g-Wert des aktuellen Quadrats und das Nachbarquadrat wird zum Openset hinzugefügt.  
+Sollte der g-Wert des Nachbarquadrats erhöht worden sein, so wird der [h-Wert](#g-h-f) des Nachbarquadrats mit der [Heuristik](#heuristik) berechnet, der [f-Wert](#g-h-f) wird zum g-Wert + h-Wert und das Nachbarquadrat speichert das aktuelle Quadrat als vorheriges.  
+
+Wenn der Algorithmus das Ziel erreicht hat, wird der Pfad zusammengestellt, indem der Algorithmus rückwärts die gespeicherten Quadrate vom Endpunkt bis zum Startpunkt entlang geht und diese aufnimmt.  
+
+## Heuristik
+
+## g, h, f
