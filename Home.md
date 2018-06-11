@@ -41,9 +41,9 @@ Im folgenden Bild sehen Sie ein Screenshot von der Benutzeroberfläche:
 In diesem Screenshot sehen Sie 3 Widgets: Raum (Links), 3D Roboter (Rechts oben) und die Kommandozeile (Rechts unten)
 
 ### Raum Widget
-In dem room Widget wird der aktuell bekannte Raum dargestellt. Dieser Raum wird in einem zweidimensionalem Array dargestellt und besteht aus beliebig vielen Quadraten. Jedes Quadrat kann in einer von 7 verschiedenen Farben dargestellt werden, welche alle eine unterschiedliche Bedeutung haben.      
+In dem Raum Widget wird der aktuell bekannte Raum dargestellt. Dieser Raum wird in einem zweidimensionalem Array dargestellt und besteht aus beliebig vielen Quadraten. Jedes Quadrat kann in einer von 7 verschiedenen Farben dargestellt werden, welche alle eine unterschiedliche Bedeutung haben.      
 Alle Bedeutungen der Farben: **Gelb**: Aktuelle Position des Roboters; **Blau**: Der Pfad, den der Roboter gerade Fährt; **Hellblau**: Der Pfad, der genommen wird wenn man die Endposition auswählt; **Weiß**: Hindernisse; **Grau**: Boden; **Grün**: Quadrate die als nächstes vom A* Algorithmus genommen werden könnten; **Rot**: Quadrate die mit dem A* Algorithmus nicht zum Ziel geführt haben. Zusätzlich gibt es immer ein rotes Dreieck auf dem gelben Quadrat, was die Orientierung der Roboters anzeigt.      
-Das room Widget hat einige Funktionen. Durch einen einfachen Links klick, wählt man den hellblau vorgeschlagenen Pfad aus und wenn man während eines Linksklick die Maus bewegt, kann man die Karte des Raumes bewegen. Zusätzlich gibt es die Möglichkeit rein und raus zu zoomen. Ein rechtsklick öffnet ein Kontextmenü mit weitern Möglichkeiten. Dort kann man den kompletten Raum zurücksetzen, Start- und Endposition des Pfades setzen und den aktuell ausgeführten Pfad stoppen.
+Das Raum Widget hat einige Funktionen. Durch einen einfachen Links klick, wählt man den hellblau vorgeschlagenen Pfad aus und wenn man während eines Linksklick die Maus bewegt, kann man die Karte des Raumes bewegen. Zusätzlich gibt es die Möglichkeit rein und raus zu zoomen. Ein rechtsklick öffnet ein Kontextmenü mit weitern Möglichkeiten. Dort kann man den kompletten Raum zurücksetzen, Start- und Endposition des Pfades setzen und den aktuell ausgeführten Pfad stoppen.
 Im der Menüleiste gibt es unter dem Punkt „Room“ noch ein paar Einstellmöglichkeiten. Man kann die „Sets“ aktivieren und deaktivieren (Sets zeigen spezielle Quadrate von A* an), den „Floor“ aktivieren und deaktivieren (Um Performance zu sparen) und man kann den „Preview path“ ausblenden (Das ist der Path der hellblau als Vorschau angezeigt wird), falls man Rechenleistung sparen muss, ausblenden.      
 
 ### 3D Roboter Widget
@@ -103,10 +103,10 @@ Wenn alles so aufgebaut ist, wie [oben](#aufbau) beschrieben, muss man das [Test
 Das Ergebnis von unserem Experiment ist, dass man mit dem setzen der Zeit und Geschwindigkeit auf bessere Ergebnisse kommt als mit dem setzen der Tachoeinheit. Hierbei handelt es sich um einen Unterschied von ca. einem cm. Also werden wir in unserem Projekt Variante eins benutzen.
       
 ### Die MPU9250-Daten auf dem EV3 empfangen
-In diesem Experiment versuchen wir die Daten des 9-Axen Sensors auf dem EV3 zu empfangen. Wir kommunizieren nicht auf dem direkten Weg sondern über einen Arduino.
-(In this experiment we try to get the  sensor data on the ev3. But between the sensor and the ev3 should be an [arduino](https://www.arduino.cc). The Arduino is a microcontroller board based on the ATmega328. We would communicate between ev3 and arduino via I2C and between arduino and sensor via SPI.     
-### Construction 
-You need an ev3, an arduino and a mpu9250. To connect the ev3 and the arduino there is a [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/). You only have to connect the cable like in this [image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png). And for the SPI communication between the arduino and the ev3 you have to connect the following pins:  
+In diesem Experiment versuchen wir die Daten des 9-Axen Sensors auf dem EV3 zu empfangen. Wir kommunizieren nicht auf dem direkten Weg sondern über einen [Arduino](https://www.arduino.cc). Der Arduino ist ein Microcontroller basiert auf dem ATmega328. Zwischen dem EV3 und dem Arduino nutzen wir das Protokoll [I2C](https://de.wikipedia.org/wiki/I%C2%B2C) und zwischen Arduino und MPU9250 benutzen wir dad Protokoll SPI.
+
+#### Aufbau
+Für den Aufbau brauch man einen EV3, einen Arduino und einen MPU9250-Sensor. Der Aufbau um den Arduino mit dem EV3 zu verbinden ist in diesem [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/) beschrieben ([image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png)). Hier Zwischne dem Sensor und dem Arduio muss man die folgenden Pins verbinden:        
         
 | MPU9250   | Arduino Uno   |
 | :-------- | :------------ |
@@ -118,12 +118,11 @@ You need an ev3, an arduino and a mpu9250. To connect the ev3 and the arduino th
 | NCS       | SS (Pin 10)   |
 | FSYNC     | GND           |     
      
-### Execution
-If everything is connected and on the arduino is running [this](https://github.com/jld3103/EV3-Navigator/blob/master/arduino/main.cpp) program, you can start the [receive](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/receive.py) file in the experience folder. You have to give an argument ("A" / "G" / "M" / "T") in the commandline to start the program. This argument define which data will be read of the sensor.
+#### Ausführung
+Wenn alles richtig verbunden ist und auf dem Arduino [das](https://github.com/jld3103/EV3-Navigator/blob/master/arduino/main.cpp) Programm läuft, muss man das [Beispielprogramm](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/receive.py) mit einem der Argumente "A", "G", "M" oder "T" starten. Dieses Argument gibt an ob die Accel-, Gyro-, Mag- oder Tempdaten abgefragt werden.
 
-### Result
-The result is that you can see the the sensor data in the command line like this: "0.14:0.01:0.00". The ':' divides the three axis. )
-Dieser Artikel ist noch nicht Fertig und muss noch ausführlich beschrieben werden.
+#### Ergebnis
+Das Ergebnis des Experiments ist, dass man in der Konsole zum Beispiel eine Ausgabe wie "0.14:0.01:0.00" sieht. Der Doppelpunkt trennt die 3 Achsen des Sensors.
 
 ## Arbeitsaufteilung      
 Die Arbeitsaufteilung ist in unserem Projekt sehr flexibel und ist nur Insgesamt gesehen. Jan-Luca D. kümmert sich um den Algorithmus und Finn G. sich um die Benutzeroberfläche. Um die Kommunikation und den EV3 kümmern wir uns beide. Es kann aber trotzdem sein, dass der eine auch beim Anderem geholfen hat Fehler zu fixen.
