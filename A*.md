@@ -49,3 +49,8 @@ Der g-Wert speichert den vom Startpunkt aus zurückgelegten Weg in Quadraten. Di
 Der g-Wert speichert die [Heuristik](#heuristik).
 ### f
 Der f-Wert ist der g-Wert und er h-Wert zusammengenommen. Anhand ihm wird die Strecke ausgerechnet, die der Pfad braucht. Je kleiner der f-Wert ist, desto besser scheint dieser Pfad für den Algorithmus zu sein.
+
+## Umsetzung des berechneten Pfades
+
+## Demo
+[Hier](https://projects.lohl1kohl.de/AStar/) findest du eine kleine Live-Demo, bei der die Karten zufällig generiert wurde. Sobald der Algorithmus merkt, dass es keine Lösung gibt, lädt er die Demo neu.
