@@ -8,7 +8,7 @@ Das Projekt kann für die Navigation im Auto genutzt werden. Aktuell gibt es seh
 
 ## Programmablauf
 1.	Der Benutzer markiert ein Ziel für den EV3.
-2.	Der [A* Algorithmus](https://github.com/jld3103/EV3-Navigator/wiki/A*) sucht den schnellsten Weg zum markierten Ziel.
+2.	Der [A* Algorithmus](https://github.com/jld3103/EV3-Navigator/wiki/A*-Algorithmus) sucht den schnellsten Weg zum markierten Ziel.
 3.	Falls der Pfad möglich ist sendet der PC ihn an den EV3. Ansonsten informiert er den Benutzer.
 4.	Der EV3 teilt den Pfad in die einzelnen Kommandos auf.
 5.	Der EV3 führ die Kommandos alle nacheinander aus und informiert den PC über die aktuelle Position und Orientierung.
