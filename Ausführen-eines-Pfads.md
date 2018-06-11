@@ -1,1 +1,1 @@
-# Ausführen eines Pfads
+# Ausführen eines Pfades
