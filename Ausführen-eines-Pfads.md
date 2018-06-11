@@ -23,55 +23,16 @@ Bei der Drehung wird nur auf den Tastsensor geachtet und zusätzlich sollen die 
 
 ## 90° Drehen
 Um mit dem Roboter immer genau 90° nach rechts oder links zu drehen nutzen wir ein Gyroskop. Das Gyroskop gibt uns immer die aktuelle Rotation in Grad gegenüber der Einschaltposition zurück. Somit können wir vor dem Drehen die aktuelle Rotation messen und solange drehen, bis der Roboter exakt 90° nach rechts oder links gedreht hat. 
-Während des Drehens überprüfen wir zusätzlich den Tastsensor. Wenn der aktiviert wird dreht der Roboter sich wieder in die Ursprungsposition zurück und meldet einen Fehler, da eigentlich in diesem Quadrat keine Wand sein sollte und er sich so eigentlich in einer Wand befindet.      
+Während des Drehens überprüfen wir zusätzlich den Tastsensor. Wenn der aktiviert wird dreht der Roboter sich wieder in die Ursprungsposition zurück und meldet einen Fehler, da eigentlich in diesem Quadrat keine Wand sein sollte und er sich so sozusagen in einer Wand befindet.      
 Ein weiteres Verfahren soll sein, dass der Roboter prüft, ob er sich überhaupt dreht, oder ob er aus irgendeinem Grund blockiert wird und so wie bei der Aktivierung des Tastsensors vorgehen sollte.   
 
 ## 30 cm nach vorne fahren
 Um mit dem Roboter möglichst genau 30 cm geradeaus zu fahren haben ich unterschiedliche Varianten ausprobiert. Dieses [Experiment](#experiment-verbessern-der-motorgenauigkeit) ist weiter unten genauer erläutert.     
-Im folgenden Code sieht man die Funktion die aufgerufen wird um 30 cm nach vorne zu fahren (Es ist nicht die komplette Funktion abgebildet):
-```python
-def _1Forward(self, orientation = None):
-    """Drive one square forward"""
-    info("1 forward")
-```
-Hier wird die aktuelle Orientierung des Roboters anhand des Gyrosensors gemessen. Da es sein kann das der Sensor kurz nicht abgefragt werden kann, wird so lange gewartet bis der Roboter den Wert erhält:
-``` python
-    # Notice the current orientation...
-    if orientation == None:
-        orientation = "Device not connected"
-        while orientation == "Device not connected":
-            orientation = self.sendGyroValue(None)[1]
-            if orientation == "Device not connected":
-                time.sleep(0.1)
-```
-Als nächstes werden die Motoren mit der kalibrierten Zeit und Geschwindigkeit gestartet: 
-``` python
-    # Run the motors...
-    self.motorR.run_timed(time_sp=self.calibrateForwardTime, speed_sp=self.calibrateForwardRight)
-    self.motorL.run_timed(time_sp=self.calibrateForwardTime, speed_sp=self.calibrateForwardLeft)
-```
-Nachdem der Roboter losgefahren ist, werden in einer While-Schleife der Tastsensor und der Gyrosensor bis der Roboter wieder steht abgefragt:
-``` python
-    # Wait until the motors stop...
-    while self.motorL.is_running or self.motorR.is_running:
-```
-Wenn der Tastsensor gedrückt oder der Pfad gestoppt wurde, wird der Roboter gestoppt und an die alte Tachoposition zurückgefahren:
-``` python
-        # If the touch sensor is pressed or the path is stopped drive back to start position...
-        if tsValue or self.stopPath:
-            # Stop turning...
-            self.motorR.stop()
-            self.motorL.stop()
-            result = "failed"
-            if self.stopPath:
-                self.stopPath = False
-                result = "stopped"
-            # Drive to old postion...
-            self.motorR.run_to_abs_pos(position_sp=absPositionR, speed_sp=self.calibrateForwardRight)
-            self.motorL.run_to_abs_pos(position_sp=absPositionL, speed_sp=self.calibrateForwardLeft)
-            mode = "backward"
-```
-Damit der Roboter möglichst geradeaus fährt, wird an dieser Stelle die Geschwindigkeit des rechten Motors so verändert, dass der Roboter laut dem Gyrosensor geradeaus fährt. Das Problem bei der Sache ist, dass beim Fahren der Wert des Gyrosensors sich verändert ohne das der Roboter sich wirklich bewegt hat. Aus diesem Grund haben wir diesen Abschnitt aktuell auskommentiert.
+Ablauf der "_1Forward" Funktion:
+1. Am Anfang der "_1Forward" Funktion wird die aktuelle Orientierung des Roboters anhand des Gyrosensors gemessen. Da es sein kann das der Sensor kurz nicht abgefragt werden kann, wird so lange gewartet bis der Roboter den Wert erhält.
+2. Als nächstes werden die Motoren mit der kalibrierten Zeit und Geschwindigkeit gestartet. Nachdem der Roboter losgefahren ist, werden in einer While-Schleife der Tastsensor und der Gyrosensor bis der Roboter wieder steht abgefragt.
+3. Wenn der Tastsensor gedrückt oder der Pfad gestoppt wurde, wird der Roboter gestoppt und an die alte Tachoposition zurückgefahren:
+4. Damit der Roboter möglichst geradeaus fährt, wird an dieser Stelle die Geschwindigkeit des rechten Motors so verändert, dass der Roboter laut dem Gyrosensor geradeaus fährt. Das Problem bei der Sache ist, dass beim Fahren der Wert des Gyrosensors sich verändert ohne das der Roboter sich wirklich bewegt hat. Aus diesem Grund haben wir diesen Abschnitt aktuell auskommentiert. Hierzu ein auszug aus dem Programm:
 ``` python
          # Set the speed of the right motor to drive forward...
         if mode == "forward":
