@@ -1,5 +1,78 @@
 # Ausführen eines Pfades 
 (Projektbeschreibung, Finn)      
+      
+In diesem Teil werde ich geanu erläutern wie der EV3 einen Pfad ausführt. Eine grobe beschreibung wie der Pfad erstellt und ausgeführt wird, wird [hier](https://github.com/jld3103/EV3-Navigator/wiki#programmablauf) beschrieben.
+
+## Pfad ausführen
+Um einen Pfad ausführen auszuführen, gibt es auf dem EV3 die Funktion "path" die immer aufgerufen wird wenn der EV3 eine Nachricht auf dem Kanal "path" bekommt. Im folgendem werden Ausschnitte der Funktion erklärt:     
+``` python
+	commands = value.split("|")
+
+	# Execute all command for this path...
+	for command in commands:
+		channel = command.split(":")[0]
+		value = command.split(":")[1]
+```
+In diesem Abschnitt werden die empfangenen Daten in die einzelnen Befehle aufgeteilt. Der channel sagt in diesem Fall immer die Aktion des Roboters ("forward" oder "turn") und "value" gibt den Wert der Aktion an, z.B. wie viel Quadrate der Roboter nach vorne fahren soll oder zu welcher Orientierung der Roboter sich drrehen soll.
+``` python 
+
+		# If the channel is 'forward', drive the number of squares forward...
+		if channel == "forward":
+			# Get current orientation...
+			orientation = "Device not connected"
+			while orientation == "Device not connected":
+				orientation = self.sendGyroValue(None)[1]
+				time.sleep(0.1)
+				
+			for i in range(int(value)):
+				# Ckeck if there is a wall...
+				if self.isWall():
+					self.bluetooth.send(Message(channel="wall", value="%d:%d" % self.getNextSquare()))
+					self.runningPath = False
+					return ("path", "failed")
+				move = self._1Forward(orientation = orientation)
+				# Check if 1Forard was successfull...
+				if move != "success":
+					self.bluetooth.send(Message(channel="wall", value="%d:%d" % self.getNextSquare()))
+					self.runningPath = False
+					return ("path", move)
+				
+				# Get next position...
+				self.current = self.getNextSquare()
+				self.bluetooth.send(Message(channel="current", value="%d:%d:%d" % (self.current[0], self.current[1], self.orientation)))
+				
+		# If the channel is 'turn', turn the robot to position...
+		elif channel == "turn":
+			value = int(value)
+			newOrientation = self.orientation
+			while newOrientation != value:
+				# Turn in the correct dircection...
+				if newOrientation == 3 and value == 0:
+					move = self.turn(self.calibrateRightSpeed, -self.calibrateRightDegrees)
+					newOrientation = 0
+				elif newOrientation == 0 and value == 3:
+					move = self.turn(self.calibrateLeftSpeed, self.calibrateLeftDegrees)
+					newOrientation = 3
+				elif newOrientation < value:
+					move = self.turn(self.calibrateRightSpeed, -self.calibrateRightDegrees)
+					newOrientation += 1
+				elif newOrientation > value:
+					move = self.turn(self.calibrateLeftSpeed, self.calibrateLeftDegrees)
+					newOrientation -= 1
+				# Check if the turning failed...
+				if  move != "success":
+					self.runningPath = False
+					return ("path", move)
+				
+				# Set the new orientation...
+				self.orientation = newOrientation
+					
+				# Inform the GUI...
+				self.bluetooth.send(Message(channel="current", value="%d:%d:%d" % (self.current[0], self.current[1], self.orientation)))
+	
+	self.runningPath = False
+return ("path", "Success")
+```
 
 ## Erkennen eines Hindernisses
 Um ein Hindernis zu erkennen nutzen wir mehrere Methoden. Im Normalfall sollte es so sein, dass der Roboter über den Distanzsensor (Infrarot oder Ultraschall) das Hindernis wahrnimmt, doch es kann passieren, dass das Hindernis zu niedrig oder zu schmal ist um wahrgenommen zu werden. In diesen Fällen wird der Tastsensor aktiviert und der Roboter bekommt das Hindernis ebenfalls mit. Die Distanz ab der der Roboter ein Hindernis wahrnimmt, kann man in der Benutzeroberfläche in der Menübar unter dem Punkt "Calibrate distance" einstellen (Genaueres im Abschnitt [Kalibrieren](https://github.com/jld3103/EV3-Navigator/wiki#kalibrieren)).      
