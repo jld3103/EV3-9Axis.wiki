@@ -1,7 +1,7 @@
 # Ausführen eines Pfades 
 (Projektbeschreibung, Finn)      
       
-In diesem Teil werde ich geanu erläutern wie der EV3 einen Pfad ausführt. Eine grobe beschreibung wie der Pfad erstellt und ausgeführt wird, wird [hier](https://github.com/jld3103/EV3-Navigator/wiki#programmablauf) beschrieben.
+In diesem Teil werde ich genau erläutern wie der EV3 einen Pfad ausführt. Eine grobe Beschreibung wie der Pfad erstellt und ausgeführt wird, wird [hier](https://github.com/jld3103/EV3-Navigator/wiki#programmablauf) beschrieben.
 
 ## Pfad ausführen
 Um einen Pfad ausführen auszuführen, gibt es auf dem EV3 die Funktion "path" die immer aufgerufen wird wenn der EV3 eine Nachricht auf dem Kanal "path" bekommt. Im folgendem werden Ausschnitte der Funktion erklärt:     
@@ -70,7 +70,7 @@ Ablauf der "_1Forward" Funktion:
 1. Am Anfang der "_1Forward" Funktion wird die aktuelle Orientierung des Roboters anhand des Gyrosensors gemessen. Da es sein kann das der Sensor kurz nicht abgefragt werden kann, wird so lange gewartet bis der Roboter den Wert erhält.
 2. Als nächstes werden die Motoren mit der kalibrierten Zeit und Geschwindigkeit gestartet. Nachdem der Roboter losgefahren ist, werden in einer While-Schleife der Tastsensor und der Gyrosensor bis der Roboter wieder steht abgefragt.
 3. Wenn der Tastsensor gedrückt oder der Pfad gestoppt wurde, wird der Roboter gestoppt und an die alte Tachoposition zurückgefahren:
-4. Damit der Roboter möglichst geradeaus fährt, wird an dieser Stelle die Geschwindigkeit des rechten Motors so verändert, dass der Roboter laut dem Gyrosensor geradeaus fährt. Das Problem bei der Sache ist, dass beim Fahren der Wert des Gyrosensors sich verändert ohne das der Roboter sich wirklich bewegt hat. Aus diesem Grund haben wir diesen Abschnitt aktuell auskommentiert. Hierzu ein Auszug aus dem Programm:
+4. Damit der Roboter möglichst geradeaus fährt, wird an dieser Stelle die Geschwindigkeit des rechten Motors so verändert, dass der Roboter laut dem Gyrosensor geradeaus fährt. Das Problem bei der Sache ist, dass beim Fahren der Wert des Gyrosensors sich verändert ohne dass der Roboter sich wirklich bewegt hat. Aus diesem Grund haben wir diesen Abschnitt aktuell auskommentiert. Hierzu ein Auszug aus dem Programm:
 ``` python
          # Set the speed of the right motor to drive forward...
         if mode == "forward":
