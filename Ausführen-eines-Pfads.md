@@ -13,61 +13,31 @@ Um einen Pfad ausführen auszuführen, gibt es auf dem EV3 die Funktion "path" d
 		channel = command.split(":")[0]
 		value = command.split(":")[1]
 ```
-In diesem Abschnitt werden die empfangenen Daten in die einzelnen Befehle aufgeteilt. Der channel sagt in diesem Fall immer die Aktion des Roboters ("forward" oder "turn") und "value" gibt den Wert der Aktion an, z.B. wie viel Quadrate der Roboter nach vorne fahren soll oder zu welcher Orientierung der Roboter sich drrehen soll.
+In diesem Abschnitt werden die empfangenen Daten in die einzelnen Befehle aufgeteilt. Der channel sagt in diesem Fall immer die Aktion des Roboters ("forward" oder "turn") und "value" gibt den Wert der Aktion an, z.B. wie viel Quadrate der Roboter nach vorne fahren soll oder zu welcher Orientierung der Roboter sich drehen soll.
 ``` python 
 		# If the channel is 'forward', drive the number of squares forward...
 		if channel == "forward":
-			# Get current orientation...
-			## [...]	
+			## [... (Get current orientation)]	
 			
 			for i in range(int(value)):
-				# Ckeck if there is a wall...
-				if self.isWall():
-					## [...]
-					return ("path", "failed")
+				## [... (Check if there is a wall)]
 				move = self._1Forward(orientation = orientation)
 				# Check if 1Forard was successfull...
 				if move != "success":
 					## [...]
 					return ("path", move)
-				
-				# Get next position...
-				self.current = self.getNextSquare()
 ```
-In diesem Teil sieht man den Ablauf um forwärts zu fahren. Am Anfang wird gemessen ob der Roboter vor [einer Wand](#erkennen-eines-hindernisses) steht oder nicht.
-				
+In diesem Teil wird der Roboter um die vorgegebene Anzahl von Quadraten nach vorne gefahren. Am Anfang jedes Durchlaufes wird gemessen ob der Roboter vor einer Wand steht oder nicht. Um ein Quadrat nach vorne zu fahren wird die Funktion '[_forward](#30-cm-nach-vorne-fahren)' aufgerufen.
+``` python
 		# If the channel is 'turn', turn the robot to position...
 		elif channel == "turn":
 			value = int(value)
 			newOrientation = self.orientation
 			while newOrientation != value:
 				# Turn in the correct dircection...
-				if newOrientation == 3 and value == 0:
-					move = self.turn(self.calibrateRightSpeed, -self.calibrateRightDegrees)
-					newOrientation = 0
-				elif newOrientation == 0 and value == 3:
-					move = self.turn(self.calibrateLeftSpeed, self.calibrateLeftDegrees)
-					newOrientation = 3
-				elif newOrientation < value:
-					move = self.turn(self.calibrateRightSpeed, -self.calibrateRightDegrees)
-					newOrientation += 1
-				elif newOrientation > value:
-					move = self.turn(self.calibrateLeftSpeed, self.calibrateLeftDegrees)
-					newOrientation -= 1
-				# Check if the turning failed...
-				if  move != "success":
-					self.runningPath = False
-					return ("path", move)
-				
-				# Set the new orientation...
-				self.orientation = newOrientation
-					
-				# Inform the GUI...
-				self.bluetooth.send(Message(channel="current", value="%d:%d:%d" % (self.current[0], self.current[1], self.orientation)))
-	
-	self.runningPath = False
-return ("path", "Success")
+				## [... (Choose direction and run turning)]
 ```
+Wenn der Kanal 'turn' ist, dann dreht sich der Roboter bis er an der Zielorientierung angekommen ist. Wie der Roboter sich genau 90° dreht, wird in dem Abschnitt [90° Drehen](#90-drehen) genau beschrieben.
 
 ## Erkennen eines Hindernisses
 Um ein Hindernis zu erkennen nutzen wir mehrere Methoden. Im Normalfall sollte es so sein, dass der Roboter über den Distanzsensor (Infrarot oder Ultraschall) das Hindernis wahrnimmt, doch es kann passieren, dass das Hindernis zu niedrig oder zu schmal ist um wahrgenommen zu werden. In diesen Fällen wird der Tastsensor aktiviert und der Roboter bekommt das Hindernis ebenfalls mit. Die Distanz ab der der Roboter ein Hindernis wahrnimmt, kann man in der Benutzeroberfläche in der Menübar unter dem Punkt "Calibrate distance" einstellen (Genaueres im Abschnitt [Kalibrieren](https://github.com/jld3103/EV3-Navigator/wiki#kalibrieren)).      
