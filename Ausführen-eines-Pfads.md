@@ -15,31 +15,26 @@ Um einen Pfad ausführen auszuführen, gibt es auf dem EV3 die Funktion "path" d
 ```
 In diesem Abschnitt werden die empfangenen Daten in die einzelnen Befehle aufgeteilt. Der channel sagt in diesem Fall immer die Aktion des Roboters ("forward" oder "turn") und "value" gibt den Wert der Aktion an, z.B. wie viel Quadrate der Roboter nach vorne fahren soll oder zu welcher Orientierung der Roboter sich drrehen soll.
 ``` python 
-
 		# If the channel is 'forward', drive the number of squares forward...
 		if channel == "forward":
 			# Get current orientation...
-			orientation = "Device not connected"
-			while orientation == "Device not connected":
-				orientation = self.sendGyroValue(None)[1]
-				time.sleep(0.1)
-				
+			## [...]	
+			
 			for i in range(int(value)):
 				# Ckeck if there is a wall...
 				if self.isWall():
-					self.bluetooth.send(Message(channel="wall", value="%d:%d" % self.getNextSquare()))
-					self.runningPath = False
+					## [...]
 					return ("path", "failed")
 				move = self._1Forward(orientation = orientation)
 				# Check if 1Forard was successfull...
 				if move != "success":
-					self.bluetooth.send(Message(channel="wall", value="%d:%d" % self.getNextSquare()))
-					self.runningPath = False
+					## [...]
 					return ("path", move)
 				
 				# Get next position...
 				self.current = self.getNextSquare()
-				self.bluetooth.send(Message(channel="current", value="%d:%d:%d" % (self.current[0], self.current[1], self.orientation)))
+```
+In diesem Teil sieht man den Ablauf um forwärts zu fahren. Am Anfang wird gemessen ob der Roboter vor [einer Wand](#erkennen-eines-hindernisses) steht oder nicht.
 				
 		# If the channel is 'turn', turn the robot to position...
 		elif channel == "turn":
