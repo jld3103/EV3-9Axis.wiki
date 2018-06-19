@@ -10,6 +10,18 @@ Sollte der A* Algorithmus erkennen, dass der Pfad nicht ausführbar ist, weil da
 
 ## Hindernis am Rand des erkannten Raumes
 Sobald der EV3 ein Hindernis erkennt, dass für ihn am Rand des erkannten Raumes liegt, wird auf dem Widget eine Reihe/Spalte von leeren Quadraten an der Seite des Hindernis, das am Rande des erkannten Raumes ist, hinzugefügt.
+```python
+def updateState(self, newState):
+    """Update the square state"""
+    self.state = newState
+
+    if self.state:
+        self.grid.getSquare(self.x()- 1, self.y())
+        self.grid.getSquare(self.x(), self.y() - 1)
+        self.grid.getSquare(self.x() + 1, self.y())
+        self.grid.getSquare(self.x(), self.y() + 1)
+```
+Wenn der "Status" (Wand oder nicht) eines Quadrats aktualisiert wird, werden, wenn das Quadrat danach eine Wand ist, die umliegenden Quadrate abgefragt. Die ```getSquare()``` Funktion versucht das Quadrat zusuchen, das bei den angegebenen Koordinaten ist. Sollte dort keine Quadrat vorhanden sein, so wird eine Zeile/Spalte an leeren Quadraten hinzugefügt.
 
 ## Speicherung des erkannten Raumes
 Wenn das Programm geschlossen wird, speichert es den erkannten Raum, um sich beim nächsten Mal besser/schneller im Raum zurechtzufinden. Diese Speicherung kann überschrieben werden, falls ein neuer Raum benutzt wird oder der Nutzer bemerkt, dass die Hindernisse ungenau platziert wurden.
