@@ -74,31 +74,6 @@ Eine Nachricht hat immer dasselbe Format: „KANAL: WERT“. Eine Überschicht �
 ### EV3 und PC verbinden
 Um die Verbindung zwischen den beiden Geräten herzustellen müssen beide Geräte miteinander Gekoppelt sein und auf dem EV3 die Option „visible“ in „All Network Connections“ / „Bluetooth“ aktiviert sein. Wenn das alles der Fall ist und der Server auf dem EV3 gestartet ist (Die Datei „runNavigator.sh“ in home starten) kann man die Benutzeroberfläche starten. In der Statuszeile sieht man „Connecting…“ bis der PC sich zum EV3 verbunden hat (Dies kann eine Weile dauern). Ist das Programm schon gestartet, kann man sich auch unter dem Punkt „Bluetooth“ / „Connect“ verbinden.
 
-## Experimente
-Im Verlauf unseres Projektes haben wir ein paar Experimente durchgeführt um an unser beschriebenes Ziel zu kommen. In den folgenden Abschnitten sind diese genauer erläutert. 
-      
-### Die MPU9250-Daten auf dem EV3 empfangen
-In diesem Experiment versuchen wir die Daten des 9-Axen Sensors auf dem EV3 zu empfangen. Wir kommunizieren nicht auf dem direkten Weg sondern über einen [Arduino](https://www.arduino.cc). Der Arduino ist ein Microcontroller basiert auf dem ATmega328. Zwischen dem EV3 und dem Arduino nutzen wir das Protokoll [I2C](https://de.wikipedia.org/wiki/I%C2%B2C) und zwischen Arduino und MPU9250 benutzen wir dad Protokoll SPI.
-
-#### Aufbau
-Für den Aufbau brauch man einen EV3, einen Arduino und einen MPU9250-Sensor. Der Aufbau um den Arduino mit dem EV3 zu verbinden ist in diesem [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/) beschrieben ([image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png)). Hier Zwischne dem Sensor und dem Arduio muss man die folgenden Pins verbinden:        
-        
-| MPU9250   | Arduino Uno   |
-| :-------- | :------------ |
-| VCC       | 3.3V          |
-| GND       | GND           |
-| SCL       | SCK (Pin 13)  |
-| SDA       | MOSI (Pin 11) |
-| AD0       | MISO (Pin 12) |
-| NCS       | SS (Pin 10)   |
-| FSYNC     | GND           |     
-     
-#### Ausführung
-Wenn alles richtig verbunden ist und auf dem Arduino [das](https://github.com/jld3103/EV3-Navigator/blob/master/arduino/main.cpp) Programm läuft, muss man das [Beispielprogramm](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/receive.py) mit einem der Argumente "A", "G", "M" oder "T" starten. Dieses Argument gibt an ob die Accel-, Gyro-, Mag- oder Tempdaten abgefragt werden.
-
-#### Ergebnis
-Das Ergebnis des Experiments ist, dass man in der Konsole zum Beispiel eine Ausgabe wie "0.14:0.01:0.00" sieht. Der Doppelpunkt trennt die 3 Achsen des Sensors.
-
 ## Arbeitsaufteilung      
 Die Arbeitsaufteilung ist in unserem Projekt sehr flexibel und ist nur Insgesamt gesehen. Jan-Luca D. kümmert sich um den Algorithmus und Finn G. sich um die Benutzeroberfläche. Um die Kommunikation und den EV3 kümmern wir uns beide. Es kann aber trotzdem sein, dass der eine auch beim Anderem geholfen hat Fehler zu fixen.
 
