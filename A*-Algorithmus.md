@@ -1,3 +1,6 @@
+## Was ist der A* Algorithmus?
+Der A* Algorithmus wird benutzt um die kürzeste Strecke zwischen zwei Punkten im Raum zuberechnen. In unserem Projekt verwenden wir eine Version, die auf einer festgelegte Karte aus gleichgrßen Quadraten arbeitet. Allerdings kann der Algorithmus auch bei "ungraden" Entfernungen benutzt werden.
+
 ## Wann wird er benutzt?
 Der A* Algorithmus wird verwendet sobald der Nutzer im [Raum Widget](https://github.com/jld3103/EV3-Navigator/wiki#raum-widget) ein Quadrat ausgewählt hat, zu dem der EV3 fahren soll.  
 Sobald der Nutzer dies getan hat, wird dem Algorithmus die aktuelle Position mit Orientierung und die Endposition übergeben. Wenn der Algorithmus den Pfad berechnet hat konvertiert dieser ihn in einzelne Befehle, die der EV3 ausführen kann.
