@@ -39,8 +39,8 @@ def heuristic(self, a, b):
     """Calculate the distance to the end square"""
     return abs(a.x() - b.x()) + abs(a.y() - b.y())
 ```
-"a" und "b" sind hierbei die beiden erwähnten Punkte und "abs" ist eine Funktion die den absoluten Wert/Betrag berechnet.  
-Die Heuristik muss immer ein Ergebnis zurückliefern, dass niedriger ist als das tatsächliche, damit es keine "bösen" Überraschungen gibt.
+"a" und "b" sind hierbei die beiden erwähnten Punkte und "abs" ist eine Funktion die den absoluten Wert/Betrag der voneinander abgezogenen x-/y-Werte berechnet.  
+Bei der Heuristik ist es wichtig, dass der berechnete Wert niedriger oder gleich der tatsächlichen Distanz ist, denn der Algorithmus sucht immer den kürzesten Weg. Sonst könnte es dazu kommen, dass zwar ein funktionierender Pfad gefunden wurde, aber es trotzdem einen kurzeren gibt.
 
 ## g, h, f
 ### g
