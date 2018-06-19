@@ -89,3 +89,28 @@ Wenn alles so aufgebaut ist, wie [oben](#aufbau) beschrieben, muss man das [Test
 
 #### Ergebnis
 Das Ergebnis von unserem Experiment ist, dass man mit dem setzen der Zeit und Geschwindigkeit auf bessere Ergebnisse kommt als mit dem setzen der Tachoeinheit. Hierbei handelt es sich um einen Unterschied von ca. einem cm. Also werden wir in unserem Projekt Variante eins benutzen.    
+
+### Gyrodaten empfangen
+Zuerst haben wir uns vorgenommen den MPU9250-9Axis Senor zu benutzen. Die Vorteile an dem Sensor sind, dass man nicht nur die Gyrodaten bekommt, sondern auch noch mag- und acceldaten. Die Gyrodaten geben die Rotation gegenüber der Einschaltposition an und helfen uns dabei möglichst genau 90° zu drehen. Im folgenem Experiment habe ich versucht den Sensor mit dem Ev3 zu verbinden:
+           
+In diesem Experiment versuchen wir die Daten des 9-Axen Sensors auf dem EV3 zu empfangen. Wir kommunizieren nicht auf dem direkten Weg sondern über einen [Arduino](https://www.arduino.cc). Der Arduino ist ein Microcontroller basiert auf dem ATmega328. Zwischen dem EV3 und dem Arduino nutzen wir das Protokoll [I2C](https://de.wikipedia.org/wiki/I%C2%B2C) und zwischen Arduino und MPU9250 benutzen wir dad Protokoll SPI.
+
+#### Aufbau
+Für den Aufbau brauch man einen EV3, einen Arduino und einen MPU9250-Sensor. Der Aufbau um den Arduino mit dem EV3 zu verbinden ist in diesem [howto](https://www.dexterindustries.com/howto/connecting-ev3-arduino/) beschrieben ([image](https://32414320wji53mwwch1u68ce-wpengine.netdna-ssl.com/wp-content/uploads/2013/02/I2C-and-Pullup-Resistors1-300x268.png)). Hier Zwischne dem Sensor und dem Arduio muss man die folgenden Pins verbinden:        
+        
+| MPU9250   | Arduino Uno   |
+| :-------- | :------------ |
+| VCC       | 3.3V          |
+| GND       | GND           |
+| SCL       | SCK (Pin 13)  |
+| SDA       | MOSI (Pin 11) |
+| AD0       | MISO (Pin 12) |
+| NCS       | SS (Pin 10)   |
+| FSYNC     | GND           |     
+     
+#### Ausführung
+Wenn alles richtig verbunden ist und auf dem Arduino [das](https://github.com/jld3103/EV3-Navigator/blob/master/arduino/main.cpp) Programm läuft, muss man das [Beispielprogramm](https://github.com/jld3103/EV3-Navigator/blob/master/experiments/receive.py) mit einem der Argumente "A", "G", "M" oder "T" starten. Dieses Argument gibt an ob die Accel-, Gyro-, Mag- oder Tempdaten abgefragt werden.
+
+#### Ergebnis
+Das Ergebnis des Experiments ist, dass man in der Konsole zum Beispiel eine Ausgabe wie "0.14:0.01:0.00" sieht. Der Doppelpunkt trennt die 3 Achsen des Sensors. Das bedeutet, dass wir die Sensordaten auf dem EV3 empfangen können. Bei dem Versuch diese Daten auswerten zu können, bin ich auf folgendes Problem gestoßen:     
+Ich kann nur die Rotation um die X- und Y-Achse und nicht die um die Z-Achse berechen. Ich vermute, dass deiser Fehler mit der Schwerkraft zu tun hat, da es egal ist wie der Sensor eingeschaltet wurde und sich die Werte bei einer Drehung um die vertikale Achse nicht veränder. Somit kann man diese Rotation nicht ausrechenen. Wahrscheinlich ist dies trotzdem möglich und ich habe an dieser Stelle einen Fehler gamachtDa aber die Z-Achse genau die Achse ist die wir in unserem Versuch brauchen und wir keinen weitere Zeit mehr hatten um das Problem genauer zu analysieren, sind wir zu dem Schluss gekommen den fertigen Gyrosensor im EV3-set zu benutzen. 
