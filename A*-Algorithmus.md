@@ -23,8 +23,28 @@ def updateState(self, newState):
 ```
 Wenn der "Status" (Wand oder nicht) eines Quadrats aktualisiert wird, werden, wenn das Quadrat danach eine Wand ist, die umliegenden Quadrate abgefragt. Die ```getSquare()``` Funktion versucht das Quadrat zusuchen, das bei den angegebenen Koordinaten ist. Sollte dort keine Quadrat vorhanden sein, so wird eine Zeile/Spalte an leeren Quadraten hinzugefügt.
 
-## Speicherung des erkannten Raumes
-Wenn das Programm geschlossen wird, speichert es den erkannten Raum, um sich beim nächsten Mal besser/schneller im Raum zurechtzufinden. Diese Speicherung kann überschrieben werden, falls ein neuer Raum benutzt wird oder der Nutzer bemerkt, dass die Hindernisse ungenau platziert wurden.
+## Speicherung/Laden des erkannten Raumes
+Wenn das Programm geschlossen wird, speichert es den erkannten Raum, um sich beim nächsten Mal besser/schneller im Raum zurechtzufinden. Diese Speicherung kann überschrieben werden, falls ein neuer Raum benutzt wird oder der Nutzer bemerkt, dass die Hindernisse ungenau platziert wurden.  
+Beim starten des Programms wird der gespeichert Raum geladen:
+```python
+def load(self, filename):
+    """Load the old grid from a text file"""
+    try:
+        # Open the file...
+        file = open(filename, "r")
+
+        # Read each line...
+        for line in file:
+            coordinates = line.split(":")
+            x = int(coordinates[0])
+            y = int(coordinates[1])
+
+            self.addSquare(x, y, True)
+    except:
+        debug("Cannot find file: %s" % filename)
+```
+Zuerst wird die Datei eingelesen. Sollte dabei ein Fehler passieren, so ist es wahrscheinlich, dass es keinen gespeicherten Raum gibt.  
+Danach wird Zeile für Zeile gelesen in einzelne Koordinaten aufgeteilt. Es wird ein Quadrat an entsprechender Stelle hinzugefügt.
 
 # Ablauf des Algorithmus
 Der Algorithmus verwendet zwei Listen ("Sets") in denen er Quadrate speichern kann.
