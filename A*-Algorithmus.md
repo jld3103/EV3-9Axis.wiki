@@ -44,11 +44,11 @@ Die Heuristik muss immer ein Ergebnis zurückliefern, dass niedriger ist als das
 
 ## g, h, f
 ### g
-Der g-Wert speichert den vom Startpunkt aus zurückgelegten Weg in Quadraten. Dieser Wert ist immer genau.
+Der g-Wert speichert den vom Startpunkt aus zurückgelegten Weg in Quadraten. Dieser Wert ist immer genau. Der Weg wird in Quadraten passiert. Es gibt keine Diagonalen, da der EV3 offensichtlich nicht durch Wände oder Ecken fahren kann.
 ### h
 Der g-Wert speichert die [Heuristik](#heuristik).
 ### f
-Der f-Wert ist der g-Wert und er h-Wert zusammengenommen. Anhand ihm wird die Strecke ausgerechnet, die der Pfad braucht. Je kleiner der f-Wert ist, desto besser scheint dieser Pfad für den Algorithmus zu sein.
+Der f-Wert ist der g-Wert und der h-Wert zusammengenommen. Anhand ihm wird die Strecke ausgerechnet, die der Pfad braucht. Je kleiner der f-Wert ist, desto besser scheint dieser Pfad für den Algorithmus zu sein.
 
 ## Umsetzung des berechneten Pfades
 Ein zweiter Algorithmus geht alle Quadrate entlang die der A* Algorithmus in den Pfad getan hat.
