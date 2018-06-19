@@ -27,7 +27,7 @@ In diesem Abschnitt werden die empfangenen Daten in die einzelnen Befehle aufget
 					## [...]
 					return ("path", move)
 ```
-In diesem Teil wird der Roboter um die vorgegebene Anzahl von Quadraten nach vorne gefahren. Am Anfang jedes Durchlaufes wird gemessen ob der Roboter vor einer Wand steht oder nicht. Um ein Quadrat nach vorne zu fahren wird die Funktion '[_forward](#30-cm-nach-vorne-fahren)' aufgerufen.
+In diesem Teil wird der Roboter um die vorgegebene Anzahl von Quadraten nach vorne gefahren. Am Anfang jedes Durchlaufes wird [gemessen](#erkennen-eines-hindernisses) ob der Roboter vor einer Wand steht oder nicht. Um ein Quadrat nach vorne zu fahren wird die Funktion '[_forward](#30-cm-nach-vorne-fahren)' aufgerufen.
 ``` python
 		# If the channel is 'turn', turn the robot to position...
 		elif channel == "turn":
